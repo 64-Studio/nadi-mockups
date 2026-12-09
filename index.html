@@ -18,6 +18,7 @@ body{margin:0;font:15px/1.45 FiraGO,system-ui,sans-serif;color:#1A1917;backgroun
 .rv-bar button,.rv-pop button{border:1px solid #5C5A55;background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;font:inherit;font-size:14px;color:#1A1917}
 .rv-bar button.on{background:#1A1917;color:#fff;border-color:#1A1917}
 .rv-bar #rv-c{background:#EAB44F;border-color:#EAB44F;font-weight:500}.rv-bar #rv-c.on{background:#1A1917;color:#fff;border-color:#1A1917}
+#rv-pal span{padding:0 2px}#rv-pal span.on{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .rv-bar a{margin-left:auto;color:#156165;font-size:14px}
 .rv-desc{padding:8px 16px 10px;background:#fff;border-bottom:1px solid #E6E3DC;font-size:14px}
 .rv-desc strong{font:400 18px/1.3 "Noto Serif Georgian",serif;display:block}
@@ -42,7 +43,7 @@ body{margin:0;font:15px/1.45 FiraGO,system-ui,sans-serif;color:#1A1917;backgroun
 <nav class="rv-nav"><h1>NADI · საიტის მაკეტები</h1><p class="rv-intro">ეს საიტის მაკეტებია. გვერდები უკვე მუშაობს: შეგიძლიათ დააჭიროთ, მოძებნოთ და ფორმა შეავსოთ. ტექსტები და ფოტოები დროებითია, საბოლოო ლოგო კი მოგვიანებით დაემატება.</p><p class="rv-how">როგორ დავტოვოთ კომენტარი: დააჭირეთ ღილაკს «კომენტარი», მაუსით მონიშნეთ გვერდის ნაწილი და დაწერეთ შენიშვნა. კომენტარებს ყველა ხედავს.</p><div id="rv-pages"></div></nav>
 <main class="rv-main">
 <div class="rv-bar"><button data-v="desktop">კომპიუტერი</button><button data-v="phone">ტელეფონი</button>
-<button id="rv-c">კომენტარი</button><a id="rv-open" target="_blank" rel="noopener">ცალკე გახსნა ↗</a></div>
+<button id="rv-c">კომენტარი</button><button id="rv-pal" aria-pressed="false">ფერები: <span data-p="a">ა</span> / <span data-p="b">ბ</span></button><a id="rv-open" target="_blank" rel="noopener">ცალკე გახსნა ↗</a></div>
 <div class="rv-desc"><strong id="rv-dt"></strong><span id="rv-dd"></span> <span class="rv-msg" id="rv-msg" role="status"></span>
 <details><summary>ამ გვერდის კომენტარები</summary><ul class="rv-list" id="rv-list"></ul></details></div>
 <div class="rv-stage"><div class="rv-frame"><iframe id="rv-f" title="NADI · საიტის მაკეტები"></iframe><div class="rv-ov"><div class="rv-box"></div></div></div></div>
@@ -72,9 +73,15 @@ function layout(){var w=view==='desktop'?1280:390,avail=st.clientWidth-32,h=st.c
  document.querySelectorAll('[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===view)});pins()}
 document.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){view=b.dataset.v;go(cur)}});
 window.addEventListener('resize',layout);
+// palette switcher: a = petrol + ochre, b = terracotta (palette F); remembered in localStorage "rv-pal"
+var pal='a';try{if(localStorage.getItem('rv-pal')==='f')pal='b'}catch(e){}
+function setPal(p){pal=p;try{localStorage.setItem('rv-pal',p==='b'?'f':'a')}catch(e){}paintPal()}
+function paintPal(){var d=doc();if(d){if(pal==='b')d.documentElement.setAttribute('data-palette','f');else d.documentElement.removeAttribute('data-palette')}
+ $('#rv-pal').setAttribute('aria-pressed',pal==='b');document.querySelectorAll('#rv-pal span').forEach(function(x){x.classList.toggle('on',x.dataset.p===pal)})}
+$('#rv-pal').onclick=function(){setPal(pal==='a'?'b':'a')};
 // iframe: follow its links, Georgian state labels, scroll -> pins
 function doc(){try{return f.contentDocument}catch(e){return null}}
-f.addEventListener('load',function(){var d=doc();if(!d){msg(U.offline);return}
+f.addEventListener('load',function(){var d=doc();if(!d){msg(U.offline);return}paintPal();
  var p=(f.contentWindow.location.pathname.split('/').pop()||'').replace('.html','');if(INFO[p]&&p!==cur){cur=p;paintNav();paintDesc();try{history.replaceState(null,'','#'+p+'/'+view)}catch(e){}}
  d.querySelectorAll('.st-label').forEach(function(x){var k=x.textContent.trim();if(L[k]){x.textContent=L[k];x.setAttribute('lang','ka')}});
  f.contentWindow.addEventListener('scroll',pins,{passive:true});pins()});
@@ -104,10 +111,11 @@ $('#rv-cancel').onclick=closePop;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePop();if(drawing)$('#rv-c').click()}});
 $('#rv-save').onclick=function(){var n=$('#rv-n').value.trim(),t=$('#rv-t').value.trim();if(!n||!t){msg(U.fill);return}
  try{localStorage.setItem('rv-name',n)}catch(e){}
- var c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),time:new Date().toISOString(),page:cur,view:view,x:pending.x,y:pending.y,w:pending.w,h:pending.h,name:n.slice(0,80),text:t.slice(0,2000)};
+ var c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),time:new Date().toISOString(),page:cur,view:view,palette:pal,x:pending.x,y:pending.y,w:pending.w,h:pending.h,name:n.slice(0,80),text:t.slice(0,2000)};
  closePop();if(drawing)$('#rv-c').click();if(!EP){msg(U.failed);return}
  fetch(EP,{method:'POST',body:JSON.stringify(c)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;all.push(c);active=c;paintNav();pins();msg(U.saved)}).catch(function(){msg(U.failed)})};
 function load(){if(!EP)return;fetch(EP).then(function(r){return r.json()}).then(function(j){if(Array.isArray(j)){all=j;paintNav();pins()}}).catch(function(){})}
 // start
+paintPal();
 var h=location.hash.slice(1).split('/');if(h[1]==='phone')view='phone';go(h[0]||'p-home');load();setInterval(load,60000);
 </script></body></html>
