@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NADI · საიტის მაკეტები</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="bundle.css"><style>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font:15px/1.45 FiraGO,system-ui,sans-serif;color:#1A1917;background:#ECEAE5;display:grid;grid-template-columns:300px 1fr;overflow:hidden}
+.rv-nav{overflow:auto;background:#fff;border-right:1px solid #E6E3DC;padding:20px 16px 40px}
+.rv-nav h1{font:400 22px/1.3 "Noto Serif Georgian",serif;margin:0 0 8px}
+.rv-intro{margin:0 0 10px;color:#5C5A55;font-size:13px}
+.rv-how{margin:0 0 8px;padding:10px 12px;background:#E2F2F3;border-radius:8px;font-size:13px}
+.rv-nav h2{font:600 12px/1.3 FiraGO,sans-serif;color:#5C5A55;margin:18px 0 6px}
+.rv-item{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;font:inherit;color:inherit}
+.rv-item:hover{background:#F4F3EF}.rv-item.on{background:#156165;color:#fff}
+.rv-item b{font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.rv-cnt{font-size:12px;min-width:22px;height:22px;border-radius:11px;background:#EAB44F;color:#1A1917;display:inline-grid;place-items:center;padding:0 6px}
+.rv-main{display:grid;grid-template-rows:auto auto 1fr;min-width:0;min-height:0}
+.rv-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #E6E3DC}
+.rv-bar button,.rv-pop button{border:1px solid #5C5A55;background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;font:inherit;font-size:14px;color:#1A1917}
+.rv-bar button.on{background:#1A1917;color:#fff;border-color:#1A1917}
+.rv-bar #rv-c{background:#EAB44F;border-color:#EAB44F;font-weight:500}.rv-bar #rv-c.on{background:#1A1917;color:#fff;border-color:#1A1917}
+.rv-bar a{margin-left:auto;color:#156165;font-size:14px}
+.rv-desc{padding:8px 16px 10px;background:#fff;border-bottom:1px solid #E6E3DC;font-size:14px}
+.rv-desc strong{font:400 18px/1.3 "Noto Serif Georgian",serif;display:block}
+.rv-desc span{color:#5C5A55}.rv-msg{color:#156165;font-weight:500}
+.rv-stage{overflow:hidden;position:relative;display:flex;justify-content:center;padding:16px 16px 0}
+.rv-frame{position:relative;transform-origin:top left;box-shadow:0 2px 16px rgba(0,0,0,.12);background:#fff}
+.rv-frame iframe{display:block;border:0;width:100%;height:100%;background:#fff}
+.rv-ov{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rv-ov.draw{pointer-events:auto;cursor:crosshair;touch-action:none;background:rgba(21,97,101,.06)}
+.rv-sel{position:absolute;border:2px dashed #156165;background:rgba(234,180,79,.18)}
+.rv-box{position:absolute;border:2px solid #EAB44F;background:rgba(234,180,79,.12);display:none}
+.rv-pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#EAB44F;border:2px solid #1A1917;font:600 13px/24px FiraGO,sans-serif;text-align:center;pointer-events:auto;cursor:pointer;color:#1A1917}
+.rv-pin.on{background:#1A1917;color:#fff}
+.rv-pop{position:fixed;z-index:9;width:320px;background:#fff;border:1px solid #5C5A55;border-radius:12px;padding:14px;box-shadow:0 8px 32px rgba(0,0,0,.2);display:none}
+.rv-pop label{display:block;font-size:13px;margin:0 0 4px}.rv-pop input,.rv-pop textarea{width:100%;font:inherit;border:1px solid #5C5A55;border-radius:4px;padding:8px;margin:0 0 10px}
+.rv-pop textarea{height:110px;resize:vertical}.rv-pop .rv-row{display:flex;gap:8px}.rv-pop .rv-save{background:#156165;color:#fff;border-color:#156165}
+.rv-list{margin:6px 0 0;padding:0;list-style:none}.rv-list li{padding:8px 0;border-top:1px solid #E6E3DC;font-size:13px;cursor:pointer}
+.rv-list li b{font-weight:500}.rv-list li small{color:#5C5A55;display:block}
+@media (max-width:900px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:auto}
+.rv-nav{max-height:40vh;border-right:0;border-bottom:1px solid #E6E3DC}.rv-stage{min-height:70vh}}
+</style></head><body>
+<nav class="rv-nav"><h1>NADI · საიტის მაკეტები</h1><p class="rv-intro">ეს საიტის მაკეტებია. გვერდები უკვე მუშაობს: შეგიძლიათ დააჭიროთ, მოძებნოთ და ფორმა შეავსოთ. ტექსტები და ფოტოები დროებითია, საბოლოო ლოგო კი მოგვიანებით დაემატება.</p><p class="rv-how">როგორ დავტოვოთ კომენტარი: დააჭირეთ ღილაკს «კომენტარი», მაუსით მონიშნეთ გვერდის ნაწილი და დაწერეთ შენიშვნა. კომენტარებს ყველა ხედავს.</p><div id="rv-pages"></div></nav>
+<main class="rv-main">
+<div class="rv-bar"><button data-v="desktop">კომპიუტერი</button><button data-v="phone">ტელეფონი</button>
+<button id="rv-c">კომენტარი</button><a id="rv-open" target="_blank" rel="noopener">ცალკე გახსნა ↗</a></div>
+<div class="rv-desc"><strong id="rv-dt"></strong><span id="rv-dd"></span> <span class="rv-msg" id="rv-msg" role="status"></span>
+<details><summary>ამ გვერდის კომენტარები</summary><ul class="rv-list" id="rv-list"></ul></details></div>
+<div class="rv-stage"><div class="rv-frame"><iframe id="rv-f" title="NADI · საიტის მაკეტები"></iframe><div class="rv-ov"><div class="rv-box"></div></div></div></div>
+</main>
+<div class="rv-pop" role="dialog" aria-label="კომენტარი"><label for="rv-n">თქვენი სახელი</label><input id="rv-n" maxlength="80">
+<label for="rv-t">კომენტარი</label><textarea id="rv-t" maxlength="2000"></textarea>
+<div class="rv-row"><button class="rv-save" id="rv-save">შენახვა</button><button id="rv-cancel">გაუქმება</button></div></div>
+<script>
+var P=[["მთავარი გვერდი", [["p-home", "მთავარი გვერდი", "ყველა ბლოკი ერთად: რედაქცია გთავაზობთ, უახლესი, ფოკუსი, საკითხავი, სერია, განათლება და მხარდაჭერა."], ["p-home-states", "მთავარი გვერდი · ვარიანტები", "როგორ იცვლება ბლოკები, როცა მასალა ცოტაა, ბევრია ან ბლოკი დამალულია. აქვეა გახსნილი მენიუ და ქვედა ზოლი."]]], ["სტატია", [["p-article", "სტატია", "გრძელი ტექსტი სერიიდან: სარჩევი, შენიშვნები, ცხრილი, ციტირება და ბმულები."], ["p-article-bare", "სტატია · ავტორისა და ციტირების გარეშე", "იგივე სტატია, როცა ავტორი არ არის მითითებული და ციტირება გამორთულია."], ["p-article-states", "სტატია · ვარიანტები", "სარჩევი, ვიდეო, აუდიო, ცხრილი და PDF სხვადასხვა მდგომარეობაში."]]], ["სიები, არქივი და სერიები", [["p-direction", "მიმართულება", "ერთი მიმართულების გვერდი: მასალები ქვეთემების მიხედვით."], ["p-subtopic", "ქვეთემა", "ერთი ქვეთემის მასალები, ახლიდან ძველისკენ, საკუთარი ძიებით."], ["p-archive", "არქივი", "ყველა მასალა ერთ ადგილას. სცადეთ ძიება და ფილტრის მონიშვნა."], ["p-series", "სერია", "ერთი თემატური სერია: აღწერა და ნაწილები თანმიმდევრობით."], ["p-series-all", "ყველა სერია", "ყველა სერიის ჩამონათვალი."], ["p-lists-states", "სიები · ვარიანტები", "ცარიელი ძიება, ფილტრები ტელეფონზე, ძიების ველი და მიმართულების გვერდი უბრალო სიად."]]], ["განათლება, ბიბლიოთეკა და სხვა გვერდები", [["p-courses", "საგანმანათლებლო სივრცე", "კურსების სია: უფასო და ფასიანი."], ["p-course", "კურსი · უფასო", "კურსის გვერდი ლექციებით. დააჭირეთ ლექციას და ის გაიხსნება."], ["p-course-paid", "კურსი · ფასიანი", "კურსის აღწერა და ღილაკი, რომელიც სხვა პლატფორმაზე გადაგიყვანთ."], ["p-library", "ბიბლიოთეკა", "წიგნები, კვლევები და ანგარიშები: ძიება, ფილტრები, PDF-ის ნახვა და ჩამოტვირთვა."], ["p-about", "ჩვენ შესახებ", "ვინ ვართ, მისია და ხედვა, გუნდი."], ["p-contact", "კონტაქტი", "ელფოსტა, საკონტაქტო ფორმა და სოციალური ქსელები. სცადეთ ფორმის ცარიელად გაგზავნა."], ["p-submit", "მასალის გამოგზავნა", "პირობები და ფორმა ფაილის ასატვირთად."], ["p-404", "გვერდი ვერ მოიძებნა", "რას ხედავს მკითხველი, თუ ბმული არასწორია."], ["p-content-states", "განათლება და ფორმები · ვარიანტები", "ფორმების ყველა მდგომარეობა, ცარიელი ბიბლიოთეკა, დამალული ბლოკები და გახსნილი ლექცია."]]]],L={"4.8 · contents open (desktop, start of the text)": "4.8 · სარჩევი ღიაა (კომპიუტერი, ტექსტის დასაწყისი)", "4.8 · collapsed to the button (desktop, after the first subheading)": "4.8 · სარჩევი ღილაკად იკეცება (კომპიუტერი, პირველი ქვესათაურის შემდეგ)", "4.8 · expanded again (desktop)": "4.8 · სარჩევი ისევ გაშლილია (კომპიუტერი)", "4.8 · contents panel open on a phone, 390": "4.8 · სარჩევი გახსნილია ტელეფონზე", "4.10 · PDF box on a phone that cannot show a PDF in the page": "4.10 · PDF ტელეფონზე, რომელიც გვერდზე PDF-ს ვერ აჩვენებს", "4.14 · citation just copied": "4.14 · ციტირება ახლახან დაკოპირდა", "4.9 · video before the tap (nothing loaded from YouTube)": "4.9 · ვიდეო დაჭერამდე (YouTube-იდან ჯერ არაფერი იტვირთება)", "4.9 · audio player": "4.9 · აუდიო ფლეიერი", "4.9 · after jumping from mark 2 to its note": "4.9 · მე-2 შენიშვნაზე გადასვლის შემდეგ", "4.9 · table wider than the phone: scrolls inside its frame, hint under it": "4.9 · ცხრილი ტელეფონის ეკრანზე ფართოა: ის ჩარჩოს შიგნით გადაიწევა, ქვემოთ კი მინიშნებაა", "4.2 to 4.4 · English version (no English sample text in the previews: placeholders)": "4.2–4.4 · ინგლისური ვერსია (ინგლისური ტექსტი ჯერ არ გვაქვს, ადგილები დროებით შევსებულია)", "10.2 · contact form: empty": "10.2 · საკონტაქტო ფორმა: ცარიელი", "10.2 · contact form: filled": "10.2 · საკონტაქტო ფორმა: შევსებული", "10.2 · contact form: error (accent outline + icon + one sentence, no new colour)": "10.2 · საკონტაქტო ფორმა: შეცდომა (ჩარჩო, ნიშანი და ერთი წინადადება)", "10.2 · contact form: sending": "10.2 · საკონტაქტო ფორმა: იგზავნება", "10.2 · contact form: sent": "10.2 · საკონტაქტო ფორმა: გაგზავნილია", "11.2 · submit form: wrong file type + consent missing": "11.2 · გამოგზავნის ფორმა: ფაილის ფორმატი არასწორია და თანხმობა არ არის მონიშნული", "11.2 · submit form: file too big": "11.2 · გამოგზავნის ფორმა: ფაილი ძალიან დიდია", "11.3 · submit form: confirmation (replaces the form)": "11.3 · გამოგზავნის ფორმა: დადასტურება (ფორმის ნაცვლად ჩნდება)", "8.2 · library: nothing found with these filters": "8.2 · ბიბლიოთეკა: ამ ფილტრებით ვერაფერი მოიძებნა", "8.2 · library on a phone, 390, with the filters open": "8.2 · ბიბლიოთეკა ტელეფონზე, ფილტრები გახსნილია", "2.1 · newsletter signup: all states": "2.1 · სიახლეების გამოწერა: ყველა შესაძლო პასუხი", "7.2 · courses list with only free courses (no badge clash)": "7.2 · კურსების სია, როცა ყველა კურსი უფასოა", "7.3 · «როგორ ჩავერთოთ» hidden: the list is the end of the page": "7.3 · «როგორ ჩავერთოთ» დამალულია: გვერდი სიით მთავრდება", "9.3 · team hidden: mission and vision, then the contact link": "9.3 · გუნდი დამალულია: მისია და ხედვა, შემდეგ კონტაქტის ბმული", "7.4 · one lecture opened (video before the tap, text and materials)": "7.4 · ერთი ლექცია გახსნილია (ვიდეო დაჭერამდე, ტექსტი და მასალები)", "English version: courses head, one CourseCard and the contact form (placeholders; only the error sentence is real English)": "ინგლისური ვერსია: განათლების გვერდის სათაური, ერთი კურსის ბარათი და საკონტაქტო ფორმა (ტექსტი დროებითია)", "3.1 · one pick without a photo": "3.1 · ერთი შერჩეული მასალა ფოტოს გარეშე", "3.2 · list, every row with a photo": "3.2 · სია, ყველა რიგს ფოტო აქვს", "3.2 · list, no row with a photo": "3.2 · სია, არცერთ რიგს ფოტო არ აქვს", "3.2 · English site, 3 rows (only materials with an English text)": "3.2 · ინგლისური საიტი, 3 რიგი (მხოლოდ მასალები, რომლებსაც ინგლისური ტექსტი აქვს)", "3.3 · both halves": "3.3 · ორივე ნაწილი", "3.3 · courses hidden (library spans, 4 items)": "3.3 · კურსები დამალულია (ბიბლიოთეკა მთელ სიგანეზეა, 4 მასალა)", "3.3 · library hidden (courses span, 4 items)": "3.3 · ბიბლიოთეკა დამალულია (კურსები მთელ სიგანეზეა, 4 კურსი)", "3.4 · 1 material": "3.4 · 1 მასალა", "3.4 · 2 materials": "3.4 · 2 მასალა", "3.4 · 3 materials (still row on desktop)": "3.4 · 3 მასალა (კომპიუტერზე ისევ ერთ რიგში)", "3.4 · 4 materials (slider)": "3.4 · 4 მასალა (სლაიდერი)", "3.6 · one variant: text": "3.6 · ერთი ვარიანტი: მხოლოდ ტექსტი", "3.7 · 5 parts (parts 3 and 5 without a photo)": "3.7 · 5 ნაწილი (მე-3 და მე-5 ნაწილი ფოტოს გარეშე)", "3.7 · 3 parts": "3.7 · 3 ნაწილი", "Worst case · 3.5 next to 3.3 with courses hidden": "ყველაზე რთული შემთხვევა · 3.5 და 3.3 ერთმანეთის გვერდით, კურსები დამალულია", "Card with the author + direction line": "ბარათი ავტორითა და მიმართულებით", "The same card without the line": "იგივე ბარათი ამ ხაზის გარეშე", "Menu open · desktop (ink, directions as columns)": "მენიუ გახსნილია · კომპიუტერი (მიმართულებები სვეტებად)", "Menu open · phone 390 (first direction open)": "მენიუ გახსნილია · ტელეფონი (პირველი მიმართულება გაშლილია)", "Footer · light": "ქვედა ზოლი · ღია ფონი", "Footer · dark": "ქვედა ზოლი · მუქი რეჟიმი", "5.1 · direction page as a plain list (all materials, no sub-topic bands)": "5.1 · მიმართულების გვერდი უბრალო სიად (ყველა მასალა, ქვეთემების ბლოკების გარეშე)", "5.6 · archive, nothing found with these filters": "5.6 · არქივი: ამ ფილტრებით ვერაფერი მოიძებნა", "5.2 · sub-topic search with no result": "5.2 · ძიება ქვეთემაში: შედეგი არ არის", "5.1 · sub-topic with only 2 materials": "5.1 · ქვეთემა მხოლოდ 2 მასალით", "5.4 · archive on a phone with the filters open, 390": "5.4 · არქივი ტელეფონზე, ფილტრები გახსნილია", "5.5 · «მეტის ნახვა» is loading": "5.5 · «მეტის ნახვა» იტვირთება", "1.3 · search panel opened from the header, desktop": "1.3 · ძიება გახსნილია ზედა ზოლიდან · კომპიუტერი", "1.3 · search panel opened from the header, phone 390": "1.3 · ძიება გახსნილია ზედა ზოლიდან · ტელეფონი", "Story card with a photo next to one without": "მასალის ბარათი ფოტოთი და ფოტოს გარეშე", "5.1 · English version: direction head and one band (placeholders)": "5.1 · ინგლისური ვერსია: მიმართულების სათაური და ერთი ბლოკი (ტექსტი დროებითია)"},U={"title": "NADI · საიტის მაკეტები", "intro": "ეს საიტის მაკეტებია. გვერდები უკვე მუშაობს: შეგიძლიათ დააჭიროთ, მოძებნოთ და ფორმა შეავსოთ. ტექსტები და ფოტოები დროებითია, საბოლოო ლოგო კი მოგვიანებით დაემატება.", "how": "როგორ დავტოვოთ კომენტარი: დააჭირეთ ღილაკს «კომენტარი», მაუსით მონიშნეთ გვერდის ნაწილი და დაწერეთ შენიშვნა. კომენტარებს ყველა ხედავს.", "desktop": "კომპიუტერი", "phone": "ტელეფონი", "open": "ცალკე გახსნა ↗", "comment": "კომენტარი", "mode": "მონიშნეთ ადგილი გვერდზე. გასაუქმებლად დააჭირეთ Esc-ს.", "name": "თქვენი სახელი", "text": "კომენტარი", "save": "შენახვა", "cancel": "გაუქმება", "saved": "კომენტარი შენახულია.", "failed": "კომენტარი ვერ შეინახა. სცადეთ თავიდან.", "list": "ამ გვერდის კომენტარები", "none": "ამ გვერდზე კომენტარი ჯერ არ არის.", "loading": "კომენტარები იტვირთება…", "offline": "კომენტარები ამ ფაილში არ ჩანს: გახსენით ბმულიდან.", "fill": "დაწერეთ სახელი და კომენტარი.", "states": "ეს გვერდი ერთ ფურცელზე აჩვენებს რამდენიმე ვარიანტს: თითოეულს თავისი წარწერა აქვს."},EP="https://script.google.com/macros/s/AKfycbwcRG99kMEwKNqMrGAC94qoYZ5x6n_uaI3AjOUDph_e0TfuOQpUYpjJsmZQHL16Q6Lkkw/exec";
+var $=function(s){return document.querySelector(s)},f=$('#rv-f'),fr=$('.rv-frame'),ov=$('.rv-ov'),st=$('.rv-stage');
+var cur='p-home',view='desktop',scale=1,all=[],drawing=false,sel=null,start=null,active=null;
+var INFO={};P.forEach(function(g){g[1].forEach(function(p){INFO[p[0]]=p})});
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+// sidebar
+var nav=$('#rv-pages');P.forEach(function(g){nav.appendChild(el('h2','',g[0]));g[1].forEach(function(p){
+ var b=el('button','rv-item');b.dataset.p=p[0];var t=el('b');t.appendChild(el('span','',p[1]));var c=el('span','rv-cnt');c.hidden=true;t.appendChild(c);b.appendChild(t);
+ b.onclick=function(){go(p[0])};nav.appendChild(b)})});
+function go(p){if(!INFO[p])p='p-home';cur=p;if(f.getAttribute('src')!==p+'.html')f.setAttribute('src',p+'.html');
+ try{history.replaceState(null,'','#'+p+'/'+view)}catch(e){}paintNav();paintDesc();layout();pins()}
+function paintNav(){document.querySelectorAll('.rv-item').forEach(function(b){b.classList.toggle('on',b.dataset.p===cur);
+ var n=all.filter(function(c){return c.page===b.dataset.p}).length,s=b.querySelector('.rv-cnt');s.hidden=!n;s.textContent=n})}
+function paintDesc(){var i=INFO[cur];$('#rv-dt').textContent=i[1];$('#rv-dd').textContent=i[2]+(/states/.test(cur)?' '+U.states:'');$('#rv-open').href=cur+'.html'}
+// size: desktop is drawn at 1280 and scaled to fit; phone at 390
+function layout(){var w=view==='desktop'?1280:390,avail=st.clientWidth-32,h=st.clientHeight-16;
+ scale=Math.min(1,avail/w);fr.style.width=w+'px';fr.style.height=(h/scale)+'px';fr.style.transform='scale('+scale+')';
+ fr.style.marginRight=(w*scale-w)+'px';fr.style.marginBottom=(h-h/scale)+'px';
+ document.querySelectorAll('[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===view)});pins()}
+document.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){view=b.dataset.v;go(cur)}});
+window.addEventListener('resize',layout);
+// iframe: follow its links, Georgian state labels, scroll -> pins
+function doc(){try{return f.contentDocument}catch(e){return null}}
+f.addEventListener('load',function(){var d=doc();if(!d){msg(U.offline);return}
+ var p=(f.contentWindow.location.pathname.split('/').pop()||'').replace('.html','');if(INFO[p]&&p!==cur){cur=p;paintNav();paintDesc();try{history.replaceState(null,'','#'+p+'/'+view)}catch(e){}}
+ d.querySelectorAll('.st-label').forEach(function(x){var k=x.textContent.trim();if(L[k]){x.textContent=L[k];x.setAttribute('lang','ka')}});
+ f.contentWindow.addEventListener('scroll',pins,{passive:true});pins()});
+function sy(){try{return f.contentWindow.scrollY}catch(e){return 0}}
+// pins
+function mine(){return all.filter(function(c){return c.page===cur&&c.view===view})}
+function pins(){ov.querySelectorAll('.rv-pin').forEach(function(x){x.remove()});var y0=sy(),list=$('#rv-list');list.textContent='';
+ var m=mine();if(!m.length)list.appendChild(el('li','',EP?U.none:U.offline));
+ m.forEach(function(c,i){var p=el('button','rv-pin'+(active===c?' on':''),i+1);p.style.left=(+c.x+ +c.w)+'px';p.style.top=(+c.y-y0)+'px';
+  p.title=c.name+': '+c.text;p.onclick=function(){show(c)};ov.appendChild(p);
+  var li=el('li');li.appendChild(el('b','',(i+1)+'. '+c.name));li.appendChild(el('span','',' '+c.text));li.appendChild(el('small','',(c.time||'').slice(0,16).replace('T',' ')));li.onclick=function(){show(c)};list.appendChild(li)});
+ var b=$('.rv-box');if(active&&active.page===cur&&active.view===view){b.style.display='block';b.style.left=active.x+'px';b.style.top=(active.y-y0)+'px';b.style.width=active.w+'px';b.style.height=active.h+'px'}else b.style.display='none'}
+function show(c){active=c;try{f.contentWindow.scrollTo(0,Math.max(0,c.y-120))}catch(e){}pins()}
+// draw a box
+function msg(t){$('#rv-msg').textContent=t||''}
+$('#rv-c').onclick=function(){drawing=!drawing;ov.classList.toggle('draw',drawing);this.classList.toggle('on',drawing);msg(drawing?U.mode:'')};
+function pt(e){var r=ov.getBoundingClientRect();return{x:(e.clientX-r.left)/scale,y:(e.clientY-r.top)/scale}}
+ov.addEventListener('pointerdown',function(e){if(!drawing||e.target!==ov)return;start=pt(e);sel=el('div','rv-sel');ov.appendChild(sel);ov.setPointerCapture(e.pointerId)});
+ov.addEventListener('pointermove',function(e){if(!start)return;var p=pt(e);sel.style.left=Math.min(p.x,start.x)+'px';sel.style.top=Math.min(p.y,start.y)+'px';sel.style.width=Math.abs(p.x-start.x)+'px';sel.style.height=Math.abs(p.y-start.y)+'px'});
+ov.addEventListener('pointerup',function(e){if(!start)return;var p=pt(e),x=Math.min(p.x,start.x),y=Math.min(p.y,start.y),w=Math.max(12,Math.abs(p.x-start.x)),h=Math.max(12,Math.abs(p.y-start.y));
+ start=null;openPop({x:Math.round(x),y:Math.round(y+sy()),w:Math.round(w),h:Math.round(h)},e.clientX,e.clientY)});
+var pop=$('.rv-pop'),pending=null;
+function openPop(r,cx,cy){pending=r;pop.style.display='block';pop.style.left=Math.min(cx,innerWidth-340)+'px';pop.style.top=Math.min(cy,innerHeight-300)+'px';
+ try{$('#rv-n').value=localStorage.getItem('rv-name')||''}catch(e){}$('#rv-t').value='';($('#rv-n').value?$('#rv-t'):$('#rv-n')).focus()}
+function closePop(){pop.style.display='none';pending=null;if(sel){sel.remove();sel=null}}
+$('#rv-cancel').onclick=closePop;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePop();if(drawing)$('#rv-c').click()}});
+$('#rv-save').onclick=function(){var n=$('#rv-n').value.trim(),t=$('#rv-t').value.trim();if(!n||!t){msg(U.fill);return}
+ try{localStorage.setItem('rv-name',n)}catch(e){}
+ var c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),time:new Date().toISOString(),page:cur,view:view,x:pending.x,y:pending.y,w:pending.w,h:pending.h,name:n.slice(0,80),text:t.slice(0,2000)};
+ closePop();if(drawing)$('#rv-c').click();if(!EP){msg(U.failed);return}
+ fetch(EP,{method:'POST',body:JSON.stringify(c)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;all.push(c);active=c;paintNav();pins();msg(U.saved)}).catch(function(){msg(U.failed)})};
+function load(){if(!EP)return;fetch(EP).then(function(r){return r.json()}).then(function(j){if(Array.isArray(j)){all=j;paintNav();pins()}}).catch(function(){})}
+// start
+var h=location.hash.slice(1).split('/');if(h[1]==='phone')view='phone';go(h[0]||'p-home');load();setInterval(load,60000);
+</script></body></html>

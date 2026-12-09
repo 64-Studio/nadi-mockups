@@ -1,0 +1,240 @@
+/* NADI mockups · page-specific CSS only. Loaded after tokens.css + bundle.css (design system v2.4).
+   The old copy of the bundle rules was removed here: it overrode the v2.3 look. */
+
+/* ===== Home page v2.3 (page-specific) ===== */
+/* Same gap between all sections: .nd-home sets it, so blocks drop their own outer padding and margin. */
+.nd-home{padding-top:var(--space-6);padding-bottom:var(--space-7)}
+.nd-home .hm-picks,.st-sheet .hm-picks{padding:0}
+.hm-support{margin:0}
+/* bundle.css still has two v1 rules that hide the menu button from 1024px and Support below 1024px. */
+.nd-hbar .nd-menubtn{display:inline-flex}
+@media (min-width:640px){.nd-hbar .hd-support{display:inline-flex}}
+/* 3.1 below desktop: picks 2-3 are rows one under another (a leftover two-column rule squeezes them). */
+@media (max-width:1023px){.hm-side{grid-template-columns:minmax(0,1fr)}}
+/* 3.1 pick without a photo: same card without the picture, hairline on top. */
+.hm-side .nd-card:not(:has(.nd-img)){grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);padding-top:var(--space-4)}
+/* 3.4 the author line is white on the deep petrol band (bundle.css only whitens .nd-meta). */
+.nd-band--deep .nd-byline{color:var(--on-deep)}
+/* Arrow in "all" and block links: FiraGO, because the serif files have no arrow glyph. */
+.hm-arrow{font-family:var(--font-sans);font-weight:500;letter-spacing:0}
+/* 3.4 one material: the photo grows with the text, so a long title is never cut at the top (360px). */
+.nd-coll--one .nd-coll__item{display:grid}
+.nd-coll--one .nd-img,.nd-coll--one .nd-coll__text{grid-area:1/1}
+.nd-coll--one .nd-img{align-self:stretch;width:100%}
+.nd-coll--one .nd-coll__text{position:relative;align-self:end;z-index:1}
+/* "All" links are at least 48px tall (rule 8); in a section head they do not push the heading down. */
+.nd-section-head .hm-more{display:inline-flex;align-items:center;gap:.35em;min-height:var(--tap-min);margin:-15px 0}
+/* H4 states sheet */
+.st-sheet{padding-bottom:var(--space-8)}
+.st-case{padding-top:var(--space-8)}
+.st-label{margin:0 0 var(--space-4);padding:var(--space-2) var(--space-3);background:var(--text);color:var(--bg);font-size:14px;line-height:20px;font-weight:500;border-radius:var(--radius-sm)}
+.st-note{margin:var(--space-4) 0}
+/* H4 states sheet, v2.4: the phone menu at 390px in a frame; the dark footer case. */
+.st-phone{display:block;width:390px;max-width:100%;height:900px;border:1px solid var(--line)}
+.st-dark{background:var(--bg)}
+/* v2.4 menu: sub-topics white on ink. bundle.css ".nd-menu__dir li a{color:var(--text)}" outranks ".nd-menu a" (design gap, fix in the system). */
+.nd-menu .nd-menu__dir li a{color:var(--on-ink)}
+/* v2.4 "all" links under 3.7 and in the 3.3 half heads: at least 44px tall too (rule 8), without moving the layout. */
+.nd-cmore .hm-more,.ed-half__head .hm-more{display:inline-flex;align-items:center;gap:.35em;min-height:var(--tap-min);margin:-13px 0}
+
+/* ===== Article page v2.4 ===== */
+.pg-article{--read-size:18px;padding-bottom:var(--space-8)}
+@media (min-width:1024px){.pg-article{--read-size:20px}}
+/* Body 18px below desktop, 20px from 1024px (bundle's fluid size gives 19px at 1280). */
+.pg-article .nd-body-read{font-size:var(--read-size)}
+/* 62ch is measured in the reading size, so head, contents and end blocks are as wide as the text. */
+.pg-article .pg-main,.pg-article .nd-articlehead,.pg-article .nd-endstack,.pg-article .pg-tocol{max-width:var(--reading-width);margin-left:auto;margin-right:auto;font-size:var(--read-size)}
+:where(.pg-article .nd-articlehead,.pg-article .nd-endstack)>:where(*){font-size:16px}
+.pg-article .pg-tocol{width:100%;min-width:0}
+.pg-article .nd-articlehead{padding-top:var(--space-6);overflow-wrap:break-word}
+.pg-article .nd-articlehead p{margin:0}
+.pg-article .nd-label a{text-decoration:none}
+.pg-article .nd-label a:hover{text-decoration:underline;text-underline-offset:3px}
+.pg-article .nd-endstack>*{min-width:0}
+.pg-article .pg-grid{padding-top:var(--space-6)}
+/* Without this the 520px table stretches the whole column on phones; it must scroll inside its own frame. */
+.pg-article .nd-articlegrid>.nd-read{width:100%;min-width:0}
+.pg-sentinel{height:1px;margin-bottom:-1px}
+.pg-article .nd-read>.pg-sentinel+*{margin-top:0}
+.pg-article .nd-read h2:focus{outline:none}
+.pg-tocol>.nd-toc.is-open,.pg-tocol[data-state="expanded"]>.nd-toc{margin-top:var(--space-3)}
+/* The table hint is hidden from 640px up and takes its bottom space with it. */
+@media (min-width:640px){.pg-article .nd-tablehint+*{margin-top:1.4em}}
+/* Contents on the LEFT of the reading column (George, 8 Dec; the system puts them right). The right side stays empty. */
+@media screen and (min-width:1024px){
+  .pg-article .pg-cols{display:grid;grid-template-columns:240px minmax(0,1fr);column-gap:var(--space-7);align-items:start}
+  .pg-article .pg-cols>.pg-main,.pg-article .pg-cols>.nd-endstack{grid-column:2;width:100%}
+  .pg-article .pg-cols>.pg-main,.pg-article .pg-cols>.nd-endstack,.pg-article .pg-main>.nd-articlehead,.pg-article .pg-cols>.nd-read{margin-left:0;margin-right:0}
+  .pg-article .nd-articlegrid.pg-cols>.pg-tocol{grid-column:1;grid-row:1;position:sticky;top:88px;max-height:calc(100vh - 96px);overflow-y:auto;margin:0;padding:4px}
+  .pg-article .nd-articlegrid.pg-cols>.nd-read{grid-column:2;grid-row:1;width:100%}
+  .pg-article .nd-articlegrid .pg-tocol>.nd-toc{position:static;grid-column:auto;grid-row:auto;margin-bottom:0}
+  /* Collapsed: the same pill button the phone uses. Expanded: button, then the list in place. */
+  .pg-article .pg-tocol[data-state="collapsed"]>.nd-tocbtn,.pg-article .pg-tocol[data-state="expanded"]>.nd-tocbtn{display:inline-flex}
+  .pg-article .nd-articlegrid .pg-tocol[data-state="collapsed"]>.nd-toc{display:none}
+  .pg-article .pg-tocol[data-state="expanded"]>.nd-toc>strong{display:none}
+  /* Wide photos (main one too) start with the text and run into the empty right side. */
+  .pg-article .nd-fig--wide,.pg-article .pg-hero{margin-left:0;margin-right:calc(-1 * clamp(0px,min(100vw,var(--page-max)) - 2 * var(--space-5) - 240px - var(--space-7) - 100%,96px))}
+}
+/* Footnote marks and the back arrows: a full 44px tap area (bundle gives about 28px of width). */
+.pg-article .nd-fn a::after,.pg-article .nd-notes__back::after{content:"";position:absolute;inset:auto;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+/* 700 is only for strong words inside the text; names and file names are 500. */
+.pg-article .nd-toc strong,.pg-article .nd-pdf__bar strong,.pg-article .nd-prevnext b,.pg-article .nd-authorbox p.pg-author{font-weight:500}
+.pg-article .nd-authorbox p.pg-author{color:var(--text)}
+.pg-article .nd-box h2{font-family:var(--font-serif);font-weight:500}
+.pg-pdf__btns{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.pg-article .nd-pdf__bar strong{overflow-wrap:anywhere}
+.pg-article .nd-cite--row{grid-template-columns:minmax(0,1fr) auto}
+.pg-article .pg-citetext{overflow-wrap:anywhere}
+.pg-article .nd-prevnext a{min-width:0;overflow-wrap:break-word}
+@media (max-width:639px){.pg-article .nd-prevnext{grid-template-columns:minmax(0,1fr)}.pg-article .nd-prevnext a:last-child{text-align:left}}
+.pg-related{margin-top:var(--space-8)}
+/* Print view (components/PrintView): the parts bundle.css does not cover yet. */
+.pg-print{display:none}
+@media print{
+  .pg-print{display:block;margin-bottom:var(--space-4)}
+  .pg-article{padding-bottom:0;--read-size:11pt}
+  .pg-article .nd-articlegrid{display:block}
+  .pg-article .nd-fig--wide{margin-left:0;margin-right:0}
+  .pg-article .pg-main,.pg-article .nd-articlehead,.pg-article .nd-endstack{max-width:none}
+  .pg-article .pg-tocol,.pg-article .nd-supportbox,.pg-article .pg-related,.pg-article .nd-chips,.pg-article .pg-videocap,.pg-article .nd-tablehint,.pg-article .nd-notes__back,.pg-article .nd-btn{display:none!important}
+}
+/* Article states sheet */
+.st-sheet.pg-article .nd-articlehead,.st-sheet.pg-article .nd-endstack{margin-top:0;padding-top:0}
+.st-390{max-width:360px}
+.st-390--table .nd-tablehint{display:block}
+.st-phone--toc{height:760px}
+.st-demo .nd-read{margin:0}
+.st-demo .pg-tocol{margin-left:0}
+.st-demo .pg-tocol[data-state="start"]>.nd-tocbtn{display:none}
+.st-demo .pg-tocol[data-state="collapsed"]>.nd-tocbtn,.st-demo .pg-tocol[data-state="expanded"]>.nd-tocbtn{display:inline-flex}
+.st-demo .nd-articlegrid .pg-tocol[data-state="start"]>.nd-toc,.st-demo .nd-articlegrid .pg-tocol[data-state="expanded"]>.nd-toc{display:block}
+.st-demo .nd-articlegrid .pg-tocol[data-state="collapsed"]>.nd-toc{display:none}
+.st-demo .pg-tocol[data-state="expanded"]>.nd-toc>strong{display:none}
+.st-sheet .nd-notes li.is-target{background:var(--surface);outline:2px solid var(--accent);outline-offset:2px}
+
+/* Comment round 8 Dec (George): */
+/* 1. The article head is as wide as the main photo on desktop (both run into the empty right side). */
+@media screen and (min-width:1024px){
+  .pg-article .pg-main>.nd-articlehead{max-width:none;margin-right:calc(-1 * clamp(0px,min(100vw,var(--page-max)) - 2 * var(--space-5) - 240px - var(--space-7) - 100%,96px))}
+}
+/* 3. No right-aligned Georgian: both series cards read from the left; the arrow sits at the right edge of the "next" label. */
+.pg-article .nd-prevnext a:last-child{text-align:left}
+.pg-pn-next{display:flex;justify-content:space-between;gap:var(--space-2)}
+
+/* ===== List pages v2.4 (Run A) ===== */
+.pg-list{padding-bottom:var(--space-8);overflow-wrap:break-word}
+/* A row, button block or empty panel switched off by the filters (their own display would beat "hidden"). */
+.pg-list [hidden]{display:none!important}
+/* Page head: title and its search field share the left and right edges of the list under it. */
+.pg-head{display:grid;gap:var(--space-4);padding:var(--space-6) 0 var(--space-5)}
+/* v2.4: a search field beside a button is a pill (bundle.css rounds only the newsletter and search-panel fields). */
+.pg-list .nd-search .nd-input{border-radius:var(--radius-pill);padding:0 var(--space-5)}
+.pg-list .nd-search .nd-btn{flex:none}
+.pg-list .nd-card,.pg-list .nd-result{min-width:0}
+.pg-list .nd-card__body p,.pg-list .nd-card__body h3{margin:0}
+.pg-list .nd-card__body{display:grid;gap:var(--space-2)}
+/* components/StoryCard: a card without a photo has a hairline on top. */
+.pg-list .nd-subband__grid{align-items:start}
+.pg-list .nd-subband__grid .nd-card:not(:has(.nd-img)){border-top:1px solid var(--line);padding-top:var(--space-4)}
+.pg-list .nd-card:focus-visible,.pg-list .nd-result:focus-visible,.pg-list .nd-parts a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+/* Archive: filter button on phone and tablet, fields as wide as their column. */
+.pg-archive .nd-filterbtn{margin-bottom:var(--space-5)}
+@media (min-width:1024px){.pg-archive .nd-filterbtn{display:none}}
+.pg-archive .nd-archive{align-items:start}
+/* components/ArchiveFilters v2.4.1: filter labels are 14px, like the «მიმართულება» legend (.nd-field gives 15px). */
+.pg-list .nd-filters .nd-field label{font-size:14px;line-height:20px}
+/* The results start level with the filters: 32px under the search row, no line above the first row shown. */
+.pg-archive .pg-head{padding-bottom:var(--space-6)}
+.pg-archive .pg-results>.nd-result{border-top:0;padding-top:0}
+.pg-archive .pg-results>.nd-result:not([hidden])~.nd-result{border-top:1px solid var(--line);padding-top:var(--space-5)}
+.pg-results{min-width:0}
+/* components/EmptyStates; 500, not the preview's 600: FiraGO 600 was dropped in v2.3. */
+.pg-list .nd-empty p.pg-empty__t{color:var(--text);font-weight:500;font-size:18px}
+.pg-empty__btns{display:flex;gap:var(--space-3);flex-wrap:wrap;justify-content:center}
+/* Series head: space separates it from the parts, not a line (v2.4). */
+.pg-series .nd-serieshead{border-bottom:0;margin-bottom:0}
+.pg-serieshead__text{display:grid;gap:var(--space-3)}
+.pg-series .nd-serieshead .nd-label{font-size:13px;line-height:18px;color:var(--accent)}
+/* All series uses the parts grid, but a series is not a numbered part. */
+.pg-series-all .nd-parts a::before{content:none}
+.pg-series-all .nd-parts{align-items:start}
+.pg-searchnote{margin:0}
+.pg-skel60{width:60%}
+/* List states sheet */
+.st-sheet.pg-list .pg-head{padding-top:0}
+.st-searchdemo{position:relative;height:380px;overflow:hidden;border:1px solid var(--line)}
+.st-phone--search{height:640px}
+.st-phone--filters{height:1180px}
+
+/* ===== Content + form pages v2.4.1 (Run B) ===== */
+/* Shared: intro text, blocks, narrow column for the forms, "all"-style links with a full tap area. */
+.pg-intro{margin:0;max-width:var(--reading-width)}
+.pg-narrow{max-width:640px}
+.pg-block{display:grid;gap:var(--space-4);justify-items:start;margin-top:var(--space-7)}
+.pg-block>*{margin:0;min-width:0;max-width:100%}
+.pg-block.pg-form{justify-items:stretch}
+.pg-block>.nd-team,.pg-block>.pg-lessons{justify-self:stretch;width:100%}
+.pg-content .nd-prose p:last-child{margin-bottom:0}
+.pg-content .hm-more{display:inline-flex;align-items:center;gap:.35em;min-height:var(--tap-min)}
+/* No 700 in the UI: bold names and sentences are 500 (the fonts check allows 700 only inside article text). */
+.pg-content .nd-team b,.pg-content .nd-fail strong,.st-sheet .nd-fail strong{font-weight:500}
+/* Courses: 2 x 2 on desktop (a row of 3 would leave one card alone). */
+@media (min-width:1024px){.pg-courses .nd-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pg-courses .nd-course,.pg-grid1 .nd-course{min-width:0}
+.pg-grid1{grid-template-columns:minmax(0,1fr)!important;max-width:520px}
+/* Course page: the panel (lecturer, number, badge) is first in the reading order; on desktop it sits in the right column. */
+.pg-course .nd-coursegrid{align-items:start}
+.pg-course__main{min-width:0;display:grid;gap:var(--space-7)}
+.pg-course__main>.pg-block{margin-top:0}
+@media (min-width:1024px){.pg-course .nd-aside{grid-column:2;grid-row:1}.pg-course .pg-course__main{grid-column:1;grid-row:1}}
+.nd-aside .nd-facts{flex-direction:column;gap:var(--space-2)}
+.pg-lessons{width:100%;border-bottom:1px solid var(--line)}
+.pg-lessons .nd-lesson summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.pg-lrow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--space-3);align-items:start;padding:var(--space-4) 0}
+.pg-lrow .n{font-weight:500;color:var(--accent);font-size:20px;line-height:26px}
+.nd-files a .nd-i{flex:none}
+/* Library: the filter button on phone and tablet, the column and the list start level, no line above the first item shown. */
+.pg-library .nd-filterbtn{margin-bottom:var(--space-5)}
+.pg-library .nd-archive{align-items:start}
+.pg-library .pg-head{padding-bottom:var(--space-6)}
+.pg-library .pg-results{min-width:0}
+.pg-library .pg-results>.nd-libitem{border-top:0;padding-top:0}
+.pg-library .pg-results>.nd-libitem:not([hidden])~.nd-libitem{border-top:1px solid var(--line);padding-top:var(--space-5)}
+.pg-library .nd-libitem__body{min-width:0}
+.pg-library .nd-libitem .nd-actions .nd-btn{min-height:var(--tap-min)}
+.st-sheet .nd-libitem .nd-actions .nd-btn{min-height:var(--tap-min)}
+/* Forms: the native file input is hidden (the pill opens it), the chosen name wraps, the consent box shows its error. */
+.nd-file{position:relative}
+.pg-filename{overflow-wrap:anywhere;color:var(--text)}
+.pg-consent{display:grid;gap:var(--space-2)}
+.pg-consent.is-invalid .nd-check input{outline:2px solid var(--accent);outline-offset:2px}
+.pg-form .nd-form{max-width:none}
+.pg-content .nd-done{max-width:none}
+.pg-content .nd-done h2:focus{outline:none}
+/* Contact: social links as words with their icon, outside links with the external icon. */
+.pg-social{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-5);list-style:none;margin:0;padding:0}
+.pg-social a{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);color:var(--accent);font-weight:500;text-decoration:none}
+.pg-social a:hover{text-decoration:underline;text-underline-offset:3px}
+.pg-contactpage .nd-contactlist{margin-bottom:var(--space-6)}
+/* 404 */
+.pg-404 .nd-sys{margin:0;padding-left:0;padding-right:0}
+/* States sheet */
+.st-phone--lib{height:1500px}
+.st-sheet .st-case>.nd-form,.st-sheet .st-case>.nd-done,.st-sheet .st-case>.pg-lessons{max-width:640px}
+.st-sheet .st-case>.nd-empty{max-width:760px}
+.pg-grid1{margin-bottom:var(--space-6)}
+/* At 360px the search row (field + button) made the head column wider than the screen: let the column shrink. */
+.pg-content .pg-head,.pg-404 .nd-sys{grid-template-columns:minmax(0,1fr)}
+
+/* Archive + sub-topic at 360px: same search-row overflow as Run B, same fix (9 Dec, session 14). */
+.pg-list .pg-head{grid-template-columns:minmax(0,1fr)}
+
+/* Gaps v2.4.1 (session 14) */
+/* 7.4 lecture video: the article's "before the tap" frame, inside the opened lecture. */
+.nd-lesson__body .nd-embed{margin:0;max-width:720px}
+/* 2.1 newsletter states row on the states sheet. */
+.st-news{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:var(--space-5)}
+.st-news__one{display:grid;gap:var(--space-2);align-content:start}
+/* 2.1 footer: the done / already-subscribed outline of NewsletterBox needs room around the text (the footer box has no padding). */
+.nd-footer .nd-news--done,.nd-footer .nd-news--info{padding:var(--space-5);border-bottom:0}
+.nd-footer .nd-news .nd-title:focus{outline:none}
