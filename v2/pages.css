@@ -1,0 +1,528 @@
+/* NADI mockups · page-specific CSS only. Loaded after tokens.css + bundle.css (design system v2.4).
+   The old copy of the bundle rules was removed here: it overrode the v2.3 look. */
+
+/* ===== Home page v2.3 (page-specific) ===== */
+/* Same gap between all sections: .nd-home sets it, so blocks drop their own outer padding and margin. */
+.nd-home{padding-top:var(--space-6);padding-bottom:var(--space-7)}
+.nd-home .hm-picks,.st-sheet .hm-picks{padding:0}
+.hm-support{margin:0}
+/* bundle.css still has two v1 rules that hide the menu button from 1024px and Support below 1024px. */
+.nd-hbar .nd-menubtn{display:inline-flex}
+@media (min-width:640px){.nd-hbar .hd-support{display:inline-flex}}
+/* 3.1 below desktop: picks 2-3 are rows one under another (a leftover two-column rule squeezes them). */
+@media (max-width:1023px){.hm-side{grid-template-columns:minmax(0,1fr)}}
+/* 3.1 pick without a photo: same card without the picture, hairline on top. */
+.hm-side .nd-card:not(:has(.nd-img)){grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);padding-top:var(--space-4)}
+/* 3.4 the author line is white on the deep petrol band (bundle.css only whitens .nd-meta). */
+.nd-band--deep .nd-byline{color:var(--on-deep)}
+/* Arrow in "all" and block links: FiraGO, because the serif files have no arrow glyph. */
+.hm-arrow{font-family:var(--font-sans);font-weight:500;letter-spacing:0}
+/* 3.4 one material: the photo grows with the text, so a long title is never cut at the top (360px). */
+.nd-coll--one .nd-coll__item{display:grid}
+.nd-coll--one .nd-img,.nd-coll--one .nd-coll__text{grid-area:1/1}
+.nd-coll--one .nd-img{align-self:stretch;width:100%}
+.nd-coll--one .nd-coll__text{position:relative;align-self:end;z-index:1}
+/* "All" links are at least 48px tall (rule 8); in a section head they do not push the heading down. */
+.nd-section-head .hm-more{display:inline-flex;align-items:center;gap:.35em;min-height:var(--tap-min);margin:-15px 0}
+/* H4 states sheet */
+.st-sheet{padding-bottom:var(--space-8)}
+.st-case{padding-top:var(--space-8)}
+.st-label{margin:0 0 var(--space-4);padding:var(--space-2) var(--space-3);background:var(--text);color:var(--bg);font-size:14px;line-height:20px;font-weight:500;border-radius:var(--radius-sm)}
+.st-note{margin:var(--space-4) 0}
+/* H4 states sheet, v2.4: the phone menu at 390px in a frame; the dark footer case. */
+.st-phone{display:block;width:390px;max-width:100%;height:900px;border:1px solid var(--line)}
+.st-dark{background:var(--bg)}
+/* v2.4 menu: sub-topics white on ink. bundle.css ".nd-menu__dir li a{color:var(--text)}" outranks ".nd-menu a" (design gap, fix in the system). */
+.nd-menu .nd-menu__dir li a{color:var(--on-ink)}
+/* v2.4 "all" links under 3.7 and in the 3.3 half heads: at least 44px tall too (rule 8), without moving the layout. */
+.nd-cmore .hm-more,.ed-half__head .hm-more{display:inline-flex;align-items:center;gap:.35em;min-height:var(--tap-min);margin:-13px 0}
+
+/* ===== Article page v2.4 ===== */
+.pg-article{--read-size:18px;padding-bottom:var(--space-8)}
+@media (min-width:1024px){.pg-article{--read-size:20px}}
+/* Body 18px below desktop, 20px from 1024px (bundle's fluid size gives 19px at 1280). */
+.pg-article .nd-body-read{font-size:var(--read-size)}
+/* 62ch is measured in the reading size, so head, contents and end blocks are as wide as the text. */
+.pg-article .pg-main,.pg-article .nd-articlehead,.pg-article .nd-endstack,.pg-article .pg-tocol{max-width:var(--reading-width);margin-left:auto;margin-right:auto;font-size:var(--read-size)}
+:where(.pg-article .nd-articlehead,.pg-article .nd-endstack)>:where(*){font-size:16px}
+.pg-article .pg-tocol{width:100%;min-width:0}
+.pg-article .nd-articlehead{padding-top:var(--space-6);overflow-wrap:break-word}
+.pg-article .nd-articlehead p{margin:0}
+.pg-article .nd-label a{text-decoration:none}
+.pg-article .nd-label a:hover{text-decoration:underline;text-underline-offset:3px}
+.pg-article .nd-endstack>*{min-width:0}
+.pg-article .pg-grid{padding-top:var(--space-6)}
+/* Without this the 520px table stretches the whole column on phones; it must scroll inside its own frame. */
+.pg-article .nd-articlegrid>.nd-read{width:100%;min-width:0}
+.pg-sentinel{height:1px;margin-bottom:-1px}
+.pg-article .nd-read>.pg-sentinel+*{margin-top:0}
+.pg-article .nd-read h2:focus{outline:none}
+.pg-tocol>.nd-toc.is-open,.pg-tocol[data-state="expanded"]>.nd-toc{margin-top:var(--space-3)}
+/* The table hint is hidden from 640px up and takes its bottom space with it. */
+@media (min-width:640px){.pg-article .nd-tablehint+*{margin-top:1.4em}}
+/* Contents on the LEFT of the reading column (George, 8 Dec; the system puts them right). The right side stays empty. */
+@media screen and (min-width:1024px){
+  .pg-article .pg-cols{display:grid;grid-template-columns:240px minmax(0,1fr);column-gap:var(--space-7);align-items:start}
+  .pg-article .pg-cols>.pg-main,.pg-article .pg-cols>.nd-endstack{grid-column:2;width:100%}
+  .pg-article .pg-cols>.pg-main,.pg-article .pg-cols>.nd-endstack,.pg-article .pg-main>.nd-articlehead,.pg-article .pg-cols>.nd-read{margin-left:0;margin-right:0}
+  .pg-article .nd-articlegrid.pg-cols>.pg-tocol{grid-column:1;grid-row:1;position:sticky;top:88px;max-height:calc(100vh - 96px);overflow-y:auto;margin:0;padding:4px}
+  .pg-article .nd-articlegrid.pg-cols>.nd-read{grid-column:2;grid-row:1;width:100%}
+  .pg-article .nd-articlegrid .pg-tocol>.nd-toc{position:static;grid-column:auto;grid-row:auto;margin-bottom:0}
+  /* Collapsed: the same pill button the phone uses. Expanded: button, then the list in place. */
+  .pg-article .pg-tocol[data-state="collapsed"]>.nd-tocbtn,.pg-article .pg-tocol[data-state="expanded"]>.nd-tocbtn{display:inline-flex}
+  .pg-article .nd-articlegrid .pg-tocol[data-state="collapsed"]>.nd-toc{display:none}
+  .pg-article .pg-tocol[data-state="expanded"]>.nd-toc>strong{display:none}
+  /* Wide photos (main one too) start with the text and run into the empty right side. */
+  .pg-article .nd-fig--wide,.pg-article .pg-hero{margin-left:0;margin-right:calc(-1 * clamp(0px,min(100vw,var(--page-max)) - 2 * var(--space-5) - 240px - var(--space-7) - 100%,96px))}
+}
+/* Footnote marks and the back arrows: a full 44px tap area (bundle gives about 28px of width). */
+.pg-article .nd-fn a::after,.pg-article .nd-notes__back::after{content:"";position:absolute;inset:auto;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+/* 700 is only for strong words inside the text; names and file names are 500. */
+.pg-article .nd-toc strong,.pg-article .nd-pdf__bar strong,.pg-article .nd-prevnext b,.pg-article .nd-authorbox p.pg-author{font-weight:500}
+.pg-article .nd-authorbox p.pg-author{color:var(--text)}
+.pg-article .nd-box h2{font-family:var(--font-serif);font-weight:500}
+.pg-pdf__btns{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.pg-article .nd-pdf__bar strong{overflow-wrap:anywhere}
+.pg-article .nd-cite--row{grid-template-columns:minmax(0,1fr) auto}
+.pg-article .pg-citetext{overflow-wrap:anywhere}
+.pg-article .nd-prevnext a{min-width:0;overflow-wrap:break-word}
+@media (max-width:639px){.pg-article .nd-prevnext{grid-template-columns:minmax(0,1fr)}.pg-article .nd-prevnext a:last-child{text-align:left}}
+.pg-related{margin-top:var(--space-8)}
+/* Print view (components/PrintView): the parts bundle.css does not cover yet. */
+.pg-print{display:none}
+@media print{
+  .pg-print{display:block;margin-bottom:var(--space-4)}
+  .pg-article{padding-bottom:0;--read-size:11pt}
+  .pg-article .nd-articlegrid{display:block}
+  .pg-article .nd-fig--wide{margin-left:0;margin-right:0}
+  .pg-article .pg-main,.pg-article .nd-articlehead,.pg-article .nd-endstack{max-width:none}
+  .pg-article .pg-tocol,.pg-article .nd-supportbox,.pg-article .pg-related,.pg-article .nd-chips,.pg-article .pg-videocap,.pg-article .nd-tablehint,.pg-article .nd-notes__back,.pg-article .nd-btn{display:none!important}
+}
+/* Article states sheet */
+.st-sheet.pg-article .nd-articlehead,.st-sheet.pg-article .nd-endstack{margin-top:0;padding-top:0}
+.st-390{max-width:360px}
+.st-390--table .nd-tablehint{display:block}
+.st-phone--toc{height:760px}
+.st-demo .nd-read{margin:0}
+.st-demo .pg-tocol{margin-left:0}
+.st-demo .pg-tocol[data-state="start"]>.nd-tocbtn{display:none}
+.st-demo .pg-tocol[data-state="collapsed"]>.nd-tocbtn,.st-demo .pg-tocol[data-state="expanded"]>.nd-tocbtn{display:inline-flex}
+.st-demo .nd-articlegrid .pg-tocol[data-state="start"]>.nd-toc,.st-demo .nd-articlegrid .pg-tocol[data-state="expanded"]>.nd-toc{display:block}
+.st-demo .nd-articlegrid .pg-tocol[data-state="collapsed"]>.nd-toc{display:none}
+.st-demo .pg-tocol[data-state="expanded"]>.nd-toc>strong{display:none}
+.st-sheet .nd-notes li.is-target{background:var(--surface);outline:2px solid var(--accent);outline-offset:2px}
+
+/* Comment round 8 Dec (George): */
+/* 1. The article head is as wide as the main photo on desktop (both run into the empty right side). */
+@media screen and (min-width:1024px){
+  .pg-article .pg-main>.nd-articlehead{max-width:none;margin-right:calc(-1 * clamp(0px,min(100vw,var(--page-max)) - 2 * var(--space-5) - 240px - var(--space-7) - 100%,96px))}
+}
+/* 3. No right-aligned Georgian: both series cards read from the left; the arrow sits at the right edge of the "next" label. */
+.pg-article .nd-prevnext a:last-child{text-align:left}
+.pg-pn-next{display:flex;justify-content:space-between;gap:var(--space-2)}
+
+/* ===== List pages v2.4 (Run A) ===== */
+.pg-list{padding-bottom:var(--space-8);overflow-wrap:break-word}
+/* A row, button block or empty panel switched off by the filters (their own display would beat "hidden"). */
+.pg-list [hidden]{display:none!important}
+/* Page head: title and its search field share the left and right edges of the list under it. */
+.pg-head{display:grid;gap:var(--space-4);padding:var(--space-6) 0 var(--space-5)}
+/* v2.4: a search field beside a button is a pill (bundle.css rounds only the newsletter and search-panel fields). */
+.pg-list .nd-search .nd-input{border-radius:var(--radius-pill);padding:0 var(--space-5)}
+.pg-list .nd-search .nd-btn{flex:none}
+.pg-list .nd-card,.pg-list .nd-result{min-width:0}
+.pg-list .nd-card__body p,.pg-list .nd-card__body h3{margin:0}
+.pg-list .nd-card__body{display:grid;gap:var(--space-2)}
+/* components/StoryCard: a card without a photo has a hairline on top. */
+.pg-list .nd-subband__grid{align-items:start}
+.pg-list .nd-subband__grid .nd-card:not(:has(.nd-img)){border-top:1px solid var(--line);padding-top:var(--space-4)}
+.pg-list .nd-card:focus-visible,.pg-list .nd-result:focus-visible,.pg-list .nd-parts a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+/* Archive: filter button on phone and tablet, fields as wide as their column. */
+.pg-archive .nd-filterbtn{margin-bottom:var(--space-5)}
+@media (min-width:1024px){.pg-archive .nd-filterbtn{display:none}}
+.pg-archive .nd-archive{align-items:start}
+/* components/ArchiveFilters v2.4.1: filter labels are 14px, like the «მიმართულება» legend (.nd-field gives 15px). */
+.pg-list .nd-filters .nd-field label{font-size:14px;line-height:20px}
+/* The results start level with the filters: 32px under the search row, no line above the first row shown. */
+.pg-archive .pg-head{padding-bottom:var(--space-6)}
+.pg-archive .pg-results>.nd-result{border-top:0;padding-top:0}
+.pg-archive .pg-results>.nd-result:not([hidden])~.nd-result{border-top:1px solid var(--line);padding-top:var(--space-5)}
+.pg-results{min-width:0}
+/* components/EmptyStates; 500, not the preview's 600: FiraGO 600 was dropped in v2.3. */
+.pg-list .nd-empty p.pg-empty__t{color:var(--text);font-weight:500;font-size:18px}
+.pg-empty__btns{display:flex;gap:var(--space-3);flex-wrap:wrap;justify-content:center}
+/* Series head: space separates it from the parts, not a line (v2.4). */
+.pg-series .nd-serieshead{border-bottom:0;margin-bottom:0}
+.pg-serieshead__text{display:grid;gap:var(--space-3)}
+.pg-series .nd-serieshead .nd-label{font-size:13px;line-height:18px;color:var(--accent)}
+/* All series uses the parts grid, but a series is not a numbered part. */
+.pg-series-all .nd-parts a::before{content:none}
+.pg-series-all .nd-parts{align-items:start}
+.pg-searchnote{margin:0}
+.pg-skel60{width:60%}
+/* List states sheet */
+.st-sheet.pg-list .pg-head{padding-top:0}
+.st-searchdemo{position:relative;height:380px;overflow:hidden;border:1px solid var(--line)}
+.st-phone--search{height:640px}
+.st-phone--filters{height:1180px}
+
+/* ===== Content + form pages v2.4.1 (Run B) ===== */
+/* Shared: intro text, blocks, narrow column for the forms, "all"-style links with a full tap area. */
+.pg-intro{margin:0;max-width:var(--reading-width)}
+.pg-narrow{max-width:640px}
+.pg-block{display:grid;gap:var(--space-4);justify-items:start;margin-top:var(--space-7)}
+.pg-block>*{margin:0;min-width:0;max-width:100%}
+.pg-block.pg-form{justify-items:stretch}
+.pg-block>.nd-team,.pg-block>.pg-lessons{justify-self:stretch;width:100%}
+.pg-content .nd-prose p:last-child{margin-bottom:0}
+.pg-content .hm-more{display:inline-flex;align-items:center;gap:.35em;min-height:var(--tap-min)}
+/* No 700 in the UI: bold names and sentences are 500 (the fonts check allows 700 only inside article text). */
+.pg-content .nd-team b,.pg-content .nd-fail strong,.st-sheet .nd-fail strong{font-weight:500}
+/* Courses: 2 x 2 on desktop (a row of 3 would leave one card alone). */
+@media (min-width:1024px){.pg-courses .nd-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pg-courses .nd-course,.pg-grid1 .nd-course{min-width:0}
+.pg-grid1{grid-template-columns:minmax(0,1fr)!important;max-width:520px}
+/* Course page: the panel (lecturer, number, badge) is first in the reading order; on desktop it sits in the right column. */
+.pg-course .nd-coursegrid{align-items:start}
+.pg-course__main{min-width:0;display:grid;gap:var(--space-7)}
+.pg-course__main>.pg-block{margin-top:0}
+@media (min-width:1024px){.pg-course .nd-aside{grid-column:2;grid-row:1}.pg-course .pg-course__main{grid-column:1;grid-row:1}}
+.nd-aside .nd-facts{flex-direction:column;gap:var(--space-2)}
+.pg-lessons{width:100%;border-bottom:1px solid var(--line)}
+.pg-lessons .nd-lesson summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.pg-lrow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--space-3);align-items:start;padding:var(--space-4) 0}
+.pg-lrow .n{font-weight:500;color:var(--accent);font-size:20px;line-height:26px}
+.nd-files a .nd-i{flex:none}
+/* Library: the filter button on phone and tablet, the column and the list start level, no line above the first item shown. */
+.pg-library .nd-filterbtn{margin-bottom:var(--space-5)}
+.pg-library .nd-archive{align-items:start}
+.pg-library .pg-head{padding-bottom:var(--space-6)}
+.pg-library .pg-results{min-width:0}
+.pg-library .pg-results>.nd-libitem{border-top:0;padding-top:0}
+.pg-library .pg-results>.nd-libitem:not([hidden])~.nd-libitem{border-top:1px solid var(--line);padding-top:var(--space-5)}
+.pg-library .nd-libitem__body{min-width:0}
+.pg-library .nd-libitem .nd-actions .nd-btn{min-height:var(--tap-min)}
+.st-sheet .nd-libitem .nd-actions .nd-btn{min-height:var(--tap-min)}
+/* Forms: the native file input is hidden (the pill opens it), the chosen name wraps, the consent box shows its error. */
+.nd-file{position:relative}
+.pg-filename{overflow-wrap:anywhere;color:var(--text)}
+.pg-consent{display:grid;gap:var(--space-2)}
+.pg-consent.is-invalid .nd-check input{outline:2px solid var(--accent);outline-offset:2px}
+.pg-form .nd-form{max-width:none}
+.pg-content .nd-done{max-width:none}
+.pg-content .nd-done h2:focus{outline:none}
+/* Contact: social links as words with their icon, outside links with the external icon. */
+.pg-social{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-5);list-style:none;margin:0;padding:0}
+.pg-social a{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);color:var(--accent);font-weight:500;text-decoration:none}
+.pg-social a:hover{text-decoration:underline;text-underline-offset:3px}
+.pg-contactpage .nd-contactlist{margin-bottom:var(--space-6)}
+/* 404 */
+.pg-404 .nd-sys{margin:0;padding-left:0;padding-right:0}
+/* States sheet */
+.st-phone--lib{height:1500px}
+.st-sheet .st-case>.nd-form,.st-sheet .st-case>.nd-done,.st-sheet .st-case>.pg-lessons{max-width:640px}
+.st-sheet .st-case>.nd-empty{max-width:760px}
+.pg-grid1{margin-bottom:var(--space-6)}
+/* At 360px the search row (field + button) made the head column wider than the screen: let the column shrink. */
+.pg-content .pg-head,.pg-404 .nd-sys{grid-template-columns:minmax(0,1fr)}
+
+/* Archive + sub-topic at 360px: same search-row overflow as Run B, same fix (9 Dec, session 14). */
+.pg-list .pg-head{grid-template-columns:minmax(0,1fr)}
+
+/* Gaps v2.4.1 (session 14) */
+/* 7.4 lecture video: the article's "before the tap" frame, inside the opened lecture. */
+.nd-lesson__body .nd-embed{margin:0;max-width:720px}
+/* 2.1 newsletter states row on the states sheet. */
+.st-news{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:var(--space-5)}
+.st-news__one{display:grid;gap:var(--space-2);align-content:start}
+/* 2.1 footer: the done / already-subscribed outline of NewsletterBox needs room around the text (the footer box has no padding). */
+.nd-footer .nd-news--done,.nd-footer .nd-news--info{padding:var(--space-5);border-bottom:0}
+.nd-footer .nd-news .nd-title:focus{outline:none}
+
+/* ==========================================================================================
+   ROUND 2 · client feedback of 17 Dec 2026 (docs/Feedback/2026-12-17-mockup-feedback-sorted.md; numbers = its items).
+   Colours and heading font live here until the client picks the tone of black and the heading font;
+   then they move into the design system as v2.5 (tokens.json + bundle.css) and this block gets shorter.
+   ========================================================================================== */
+
+/* 2 · white, soft black, terracotta. No green, no ochre, no petrol. --soft = the soft black: ა darker, ბ medium (default), გ lighter. */
+:root{--soft:#31302D}
+[data-ink="a"]{--soft:#242321}
+[data-ink="c"]{--soft:#3F3D3A}
+:root,[data-theme="light"]{--bg:#FFFFFF;--surface:#F6F5F3;--text:var(--soft);--muted:#5F5C57;--line:#E3E0DA;
+  --accent:#A8452B;--on-accent:#FFFFFF;--accent-deep:var(--soft);--on-deep:#FFFFFF;--ochre:#A8452B;--on-ochre:#FFFFFF;--ochre-text:#A8452B;--ochre-line:#A8452B;
+  --tint-petrol:#FAF0EC;--tint-ochre:#FAF0EC;--ink:var(--soft);--on-ink:#F6F4F0;--accent-on-ink:#F0A58A;--muted-on-ink:#BDB9B1;--ink-line:rgba(255,255,255,.2)}
+/* 3 · dark mode: where black dominates in light, dark uses a raised charcoal, so Focus, menu and footer still stand out. */
+[data-theme="dark"]{--bg:#1B1A19;--surface:#262523;--text:#ECE9E3;--muted:#ADA9A1;--line:#3A3835;
+  --accent:#EC9474;--on-accent:#1B1A19;--accent-deep:#363431;--on-deep:#FFFFFF;--ochre:#A8452B;--on-ochre:#FFFFFF;--ochre-text:#EC9474;--ochre-line:#EC9474;
+  --tint-petrol:#33241E;--tint-ochre:#33241E;--ink:#363431;--on-ink:#F6F4F0;--accent-on-ink:#F0A58A;--muted-on-ink:#BDB9B1;--ink-line:rgba(255,255,255,.2);--overlay:rgba(27,26,25,.96)}
+
+/* 4 · heading font: ბ FiraGO (default) · ა Noto Serif, heavier · გ Noto Serif Mtavruli · დ Noto Sans Georgian. */
+@font-face{font-family:"Noto Sans Georgian";src:url("fonts/NotoSansGeorgian-georgian-var.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--font-head:var(--font-sans);--head-w:500;--head-k:.94}
+[data-head="a"]{--font-head:var(--font-serif);--head-w:640;--head-k:.94}
+[data-head="c"]{--font-head:var(--font-serif);--head-w:600;--head-k:.76}
+[data-head="d"]{--font-head:"Noto Sans Georgian","FiraGO",sans-serif;--head-w:600;--head-k:.94}
+.nd-display,.nd-headline,.nd-title,.nd-title-sm,.hm-lead__t,.nd-coll--one h3,.nd-coll--two h3,.nd-coll--slider h3,.nd-read h2,.nd-read h3,.nd-pull,.nd-menu__dir>a,.pg-article .nd-box h2,.sr-t{font-family:var(--font-head);font-weight:var(--head-w)}
+.nd-display,.hm-lead__t{font-size:calc(clamp(28px,3.6vw,42px)*var(--head-k));line-height:1.28}
+.nd-headline{font-size:calc(clamp(27px,3.1vw,38px)*var(--head-k));line-height:1.3}
+.nd-title{font-size:calc(clamp(21px,2.1vw,25px)*var(--head-k));line-height:1.36}
+.nd-title-sm,.nd-coll--slider h3{font-size:calc(clamp(19px,1.7vw,21px)*var(--head-k));line-height:1.42}
+
+/* 13-14 · section headings: larger, terracotta, a line above, so every section has a clear start. */
+.nd-section-head{border-top:1px solid var(--text);padding-top:var(--space-4);margin-bottom:var(--space-6)}
+.nd-section-head h2,.bn__h{font-family:var(--font-serif);font-size:clamp(19px,1.9vw,24px);line-height:1.35;font-weight:700;letter-spacing:.05em;color:var(--accent);margin:0}
+.nd-home>*+*{margin-top:var(--space-8)}
+@media (min-width:1024px){.nd-home>*+*{margin-top:88px}}
+/* 11 · labels on cards are quieter than headings: direction in muted, terracotta stays for section names and links. */
+
+/* 6-7 · header: the 4 directions in the bar, full names; hover or focus drops the sub-topics. */
+.hd-nav{display:none}
+@media (min-width:1024px){
+  .hd-nav{display:flex;align-items:stretch;gap:var(--space-2) var(--space-5);margin-left:var(--space-5)}
+  .hd-dd>a{min-height:72px;max-width:12.4em;font-size:15px;line-height:20px}
+  .hd-dd>a:hover,.hd-dd:focus-within>a{color:var(--accent)}
+  .hd-dd:last-child .hd-panel{left:auto;right:0}
+  .hd-panel a:hover{color:var(--accent)}
+  .nd-hbar .hd-support{margin-right:0;padding:0 var(--space-4)}
+  .nd-hbar .nd-iconbtn:not(.nd-menubtn){min-width:44px}
+}
+@media (min-width:1024px) and (max-width:1199px){
+  .nd-hbar__in{flex-wrap:wrap;row-gap:0;min-height:0}
+  .hd-nav{order:9;width:100%;margin:0;justify-content:space-between;border-top:1px solid var(--line)}
+  .hd-dd>a{min-height:48px;max-width:none}
+}
+/* 8 · menu on desktop: a drop panel with directions and sub-topics only, so it does not repeat the footer. Phone menu unchanged (9). */
+@media (min-width:640px){
+  .nd-menu:not(.nd-menu--demo){inset:0 0 auto 0;min-height:0;max-height:100vh;box-shadow:0 0 0 200vmax rgba(20,19,18,.5)}
+  .nd-menu__pages,.nd-menu__foot{display:none}
+  .nd-menu__body{padding-bottom:var(--space-8)}
+}
+.nd-menu__dir>a{font-size:20px;line-height:1.35}
+.nd-menu .nd-btn,.nd-footer .nd-news .nd-btn{background:#A8452B;border-color:#A8452B;color:#fff}
+
+/* 39-43 · footer */
+.ft-dirs{column-count:1!important}
+.ft-pages{padding-top:26px}
+@media (max-width:639px){.ft-pages{padding-top:0}}
+/* 5 · text size: at the start of the article, changes the article text only (subheadings and quotes grow with it) */
+.pg-metarow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-1) var(--space-5)}
+.tx-size{display:flex;align-items:center;gap:var(--space-1);color:var(--muted);font-size:14px;line-height:20px}
+.tx-size span{margin-right:var(--space-2)}
+.tx-size button{width:44px;height:44px;padding:0;border:1px solid transparent;border-radius:50%;background:none;color:var(--text);font:500 15px/1 var(--font-sans);cursor:pointer}
+.tx-size button:nth-of-type(2){font-size:19px}.tx-size button:nth-of-type(3){font-size:24px}
+.tx-size button:hover{border-color:var(--line)}
+.tx-size button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+[data-size="l"] .pg-article .nd-read{font-size:calc(var(--read-size)*1.15);--z:1.12}
+[data-size="xl"] .pg-article .nd-read{font-size:calc(var(--read-size)*1.3);--z:1.24}
+.pg-article .nd-read h2,.pg-article .nd-pull{font-size:calc(clamp(22px,2.4vw,27px)*var(--z,1))}
+.pg-article .nd-read .pg-fold h2{font-size:20px}
+@media (min-width:1024px){.pg-article .nd-read{max-width:none}.pg-article .nd-articlegrid.pg-cols>.nd-read{max-width:calc(var(--read-size)*62*.535)}}
+@media print{.tx-size{display:none}}
+
+/* 15-17 · 3.2: 4 materials, photo + direction + title */
+@media (min-width:1024px){
+  .lt-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lt-row{grid-template-columns:minmax(0,1fr);align-content:start;padding:0;border-bottom:0}
+}
+/* 18-22 · 3.4: soft black, number + title, more air */
+.nd-band--deep{padding:var(--space-8) 0}
+@media (min-width:1024px){.nd-band--deep{padding:96px 0 88px}.nd-band--deep .nd-section-head{margin-bottom:var(--space-7)}.nd-coll--slider,.nd-coll--two{gap:40px}.nd-coll--slider{grid-auto-columns:calc((100% - 80px)/2.7)}}
+.nd-band--deep .nd-section-head{border-top-color:var(--ink-line)}
+.nd-band--deep .nd-section-head h2{color:var(--accent-on-ink)}
+.nd-band--deep .nd-coll--two h3::before,.nd-band--deep .nd-coll--slider h3::before{content:counter(f,decimal-leading-zero);color:var(--accent-on-ink);font-family:var(--font-serif);font-weight:500;margin:var(--space-2) 0 var(--space-3)}
+.nd-band--deep :focus-visible{outline-color:var(--accent-on-ink)}
+/* 23-29 · 3.6: printed contents */
+.lr-toc{display:grid;grid-template-columns:minmax(0,1fr)}
+.lr-item{padding:var(--space-5) 0;border-top:1px solid var(--line)}
+.lr-item:first-child{border-top:0;padding-top:0}
+.lr-item__in{display:grid;gap:var(--space-3);align-content:start}
+.lr-item p{margin:0;font-size:16px;line-height:1.6}
+.lr-item .nd-label{font-size:13px;line-height:18px}
+.lr-item .nd-label a{color:var(--text);text-decoration:none;display:inline-block;padding:var(--space-1) 0}
+.lr-item .nd-label a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.lr-item h3{padding-top:var(--space-3);position:relative}
+.lr-item h3::before{content:"";position:absolute;top:0;left:0;width:40px;border-top:2px solid var(--accent)}
+.lr-item h3 a{color:var(--accent);text-decoration:none}
+.lr-item h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.lr-also{font-weight:500;color:var(--muted)}
+@media (min-width:1024px){
+  .lr-toc{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--space-6)}
+  .lr-item,.lr-item:first-child{padding:0 var(--space-6);border-top:0;border-left:1px solid var(--line)}
+  .lr-item:first-child{padding-left:0;border-left:0}.lr-item:nth-child(3){padding-right:0}
+  .lr-item:not(.lr-item--wide){display:grid;grid-template-rows:subgrid}
+  .lr-item--wide{grid-column:1/-1;border-left:0;border-top:1px solid var(--text);padding:var(--space-5) 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--space-6)}
+}
+@media (max-width:1023px){.lr-also{margin-bottom:var(--space-3)!important}}
+/* 30 · 3.5: terracotta band, white button */
+.hm-support .nd-btn{background:#fff;border-color:#fff;color:#31302D}
+.hm-support :focus-visible{outline-color:#fff}
+/* 31-34 · 3.7 and series page: contents list. Rows share the height, so 3, 4 or 5 parts fill the same block. */
+.sr-split{display:grid;gap:var(--space-6);grid-template-columns:minmax(0,1fr)}
+.sr-split__side{display:grid;gap:var(--space-3);align-content:start;justify-items:start}
+.sr-split__side>a:first-child{width:100%;margin-bottom:var(--space-2)}
+.sr-split__side h3 a{color:var(--text);text-decoration:none}.sr-split__side h3 a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.sr-split__side p{margin:0;color:var(--muted);font-size:17px;line-height:1.55}
+.sr-split .hm-more{display:inline-flex;align-items:center;gap:.35em;min-height:var(--tap-min)}
+.sr-list{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:1fr;border-bottom:1px solid var(--line)}
+.sr-list li{border-top:1px solid var(--line);display:grid}
+.sr-list li:first-child{border-top-color:var(--text)}
+.sr-list a{display:grid;grid-template-columns:44px minmax(0,1fr) 24px;gap:var(--space-4);align-items:center;padding:var(--space-4) 0;color:var(--text);text-decoration:none}
+.sr-n{font-family:var(--font-serif);font-size:26px;line-height:1;font-weight:500;color:var(--accent)}
+.sr-t{font-size:clamp(17px,1.6vw,20px);line-height:1.42}
+.sr-list .hm-arrow{color:var(--accent);font-size:20px;transition:transform .15s}
+.sr-list a:hover .sr-t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.sr-list a:hover .hm-arrow{transform:translateX(4px)}
+@media (min-width:1024px){.sr-split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-8)}.sr-list a{grid-template-columns:64px minmax(0,1fr) 24px}.sr-n{font-size:32px}}
+/* 35-38 · 3.3: two banners; one alone = picture beside text */
+.bn-pair{display:grid;gap:var(--space-5);grid-template-columns:minmax(0,1fr)}
+.bn{display:grid;grid-template-rows:auto 1fr;background:var(--surface);color:var(--text);text-decoration:none;border-top:3px solid var(--accent)}
+.bn .nd-img{aspect-ratio:2/1}
+.bn__text{display:grid;gap:var(--space-3);align-content:start;padding:var(--space-5)}
+.bn__text p{margin:0;font-size:17px;line-height:1.55}
+.bn .hm-more{padding-top:var(--space-2)}
+.bn:hover .hm-more{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:768px){.bn-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.bn__text{padding:var(--space-6)}
+  .bn-pair:has(.bn[hidden]){grid-template-columns:minmax(0,1fr)}
+  .bn-pair:has(.bn[hidden]) .bn{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+  .bn-pair:has(.bn[hidden]) .bn__text{align-content:center;padding:var(--space-7)}}
+.lt-row .nd-label{margin-bottom:var(--space-2)}
+@media (min-width:1200px){.hd-dd{flex:none}.hd-dd>a{width:max-content;max-width:12em;text-wrap:wrap}}
+
+/* 45-50 · article: current part bold, notes + links folded, support without a frame */
+.pg-article .nd-toc a[aria-current="true"]{font-weight:700;color:var(--text);box-shadow:inset 3px 0 0 var(--accent);margin-left:calc(-1*var(--space-4) - 1px);padding-left:var(--space-4)}
+.pg-fold{margin-top:var(--space-6);padding:0;border-top:1px solid var(--text);border-bottom:1px solid var(--line)}
+.pg-fold+.pg-fold{margin-top:0;border-top:0}
+.pg-fold summary{display:flex;justify-content:space-between;align-items:center;min-height:60px;cursor:pointer;list-style:none}
+.pg-fold summary::-webkit-details-marker{display:none}
+.nd-read .pg-fold summary h2{margin:0}
+.pg-fold summary .nd-i{transition:transform .15s}
+.pg-fold[open] summary .nd-i{transform:rotate(180deg)}
+.pg-fold ol{padding-bottom:var(--space-5)}
+.pg-support{margin:0;font-size:18px;line-height:1.6}
+.pg-support a{color:var(--accent);text-decoration:none;white-space:nowrap}
+.pg-support b{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media print{.pg-support{display:none}.pg-fold:not([open]) ol{display:block}}
+
+/* 53, 58 · cover photo of a direction / sub-topic */
+.cv .nd-img{aspect-ratio:auto;height:clamp(180px,26vw,340px)}
+.cv__bar{background:var(--ink);color:var(--on-ink);padding:var(--space-5) 0 var(--space-6);border-top:4px solid #A8452B}
+.cv__bar .nd-label{margin-bottom:var(--space-2)}
+.cv__bar .nd-label a{color:var(--accent-on-ink);text-decoration:none;display:inline-block;padding:var(--space-1) 0}
+.cv__bar .nd-label a:hover{text-decoration:underline;text-underline-offset:3px}
+/* 51-55 · direction page */
+.dr{display:grid;gap:var(--space-5);grid-template-columns:minmax(0,1fr);padding-top:var(--space-6)}
+.dr-subs ul{list-style:none;margin:0;padding:0}
+.dr-subs button{display:block;width:100%;min-height:48px;padding:var(--space-3) 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);font:400 16px/1.45 var(--font-sans);text-align:left;cursor:pointer}
+.dr-subs button:hover{color:var(--accent)}
+.dr-subs button[aria-pressed="true"]{color:var(--accent);font-weight:500;box-shadow:inset 3px 0 0 var(--accent);padding-left:var(--space-4)}
+.dr-main{min-width:0}
+.dr-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin-bottom:var(--space-6)}
+.dr-filters label{font-size:14px;line-height:20px}
+.dr-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
+.dr-grid .is-next1{border-top:1px solid var(--line);padding-top:var(--space-6)}
+@media (min-width:640px){.dr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6) var(--space-5)}
+  .dr-grid .is-next{margin-top:var(--space-7);position:relative}
+  .dr-grid .is-next1{border-top:0;padding-top:0}
+  .pg-list .dr-grid .is-next1.card--text{border-top:3px solid var(--accent);padding:var(--space-5)}
+  .dr-grid .is-next1::before{content:"";position:absolute;left:0;top:calc(-1*var(--space-6) - 8px);width:calc(200% + var(--space-5));border-top:1px solid var(--line)}
+  .dr-grid .is-next1.card--text::before{top:calc(-1*var(--space-6) - 11px)}}
+@media (min-width:1024px){.dr{grid-template-columns:250px minmax(0,1fr);gap:var(--space-7);padding-top:var(--space-7)}.dr-subs{position:sticky;top:96px;align-self:start}.dr-filters{grid-template-columns:220px 160px}}
+@media (max-width:639px){.dr-subs ul{display:flex;flex-wrap:wrap;gap:var(--space-2)}.dr-subs button{width:auto;min-height:44px;padding:var(--space-2) var(--space-4);border:1px solid var(--line);border-radius:999px;font-size:15px}
+  .dr-subs button[aria-pressed="true"]{box-shadow:none;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}}
+/* A card without a photo: same height as its neighbours, terracotta line, title and excerpt fill it */
+.pg-list .card--text{background:var(--surface);border-top:3px solid var(--accent);padding:var(--space-5)}
+.pg-list .card--text .nd-card__body{gap:var(--space-3)}
+.card--text .nd-title-sm{font-size:calc(24px*var(--head-k));line-height:1.36}
+.card__ex{color:var(--muted);font-size:16px;line-height:1.55}
+/* 57-61 · sub-topic page */
+.sb-search{max-width:420px;margin:var(--space-6) 0}
+.sb-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
+@media (min-width:640px){.sb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-7) var(--space-5)}.sb-grid .card--lead{grid-column:1/-1}}
+@media (min-width:1024px){.sb-search{margin-left:auto}.sb-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sb-grid .card--lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-7);align-items:center;padding-bottom:var(--space-7);border-bottom:1px solid var(--line)}
+  .card--lead .nd-title-sm{font-size:calc(34px*var(--head-k));line-height:1.3}}
+.sb-other{margin-top:var(--space-7)}
+.sb-other ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:var(--space-6)}
+@media (min-width:640px){.sb-other ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sb-other a{display:flex;justify-content:space-between;gap:var(--space-4);align-items:center;min-height:60px;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:500;font-size:17px}
+.sb-other a:hover{color:var(--accent)}.sb-other .hm-arrow{color:var(--accent)}
+/* 67-71 · series page */
+.sp-head{display:grid;gap:var(--space-4);padding:var(--space-7) 0 var(--space-6);max-width:820px}
+.sp-head p{margin:0}.sp-head>p:last-child{font-size:20px;line-height:1.6;color:var(--muted)}
+.sp-photo .nd-img{aspect-ratio:16/9}
+@media (min-width:1024px){.sp-photo .nd-img{aspect-ratio:21/9}}
+.sp-toc{margin-top:var(--space-8)}
+.pg-series .nd-cmore{margin-top:var(--space-7)}
+@media (min-width:1024px){.sp-toc{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--space-6);margin-top:88px}.sp-toc .nd-section-head{align-self:start}.sp-toc .sr-list a{padding:var(--space-5) 0}.sp-toc .sr-t{font-size:calc(25px*var(--head-k))}.sp-toc .sr-n{font-size:40px}.sp-toc .sr-list a{grid-template-columns:88px minmax(0,1fr) 24px}}
+
+/* 74-84 · courses. Page head on the soft black, white button on it (78); free = pale terracotta, paid = soft black (79) */
+.bh{padding:var(--space-7) 0}
+.bh--ink{background:var(--ink);color:var(--on-ink)}
+.bh--pale{background:var(--tint-petrol);border-bottom:3px solid var(--accent)}
+.bh__text{display:grid;gap:var(--space-4);justify-items:start;max-width:760px}
+.bh p{margin:0;font-size:18px;line-height:1.6}
+.bh .nd-label{font-size:13px;line-height:18px}
+.bh .nd-label a{text-decoration:none;display:inline-block;padding:var(--space-1) 0}
+.bh .nd-label a:hover{text-decoration:underline;text-underline-offset:3px}
+.bh--ink .nd-label a,.bh--ink .nd-badge{color:var(--accent-on-ink)}
+.bh--ink .nd-facts,.bh--ink .nd-facts b,.crs--paid .crs__head{color:var(--on-ink)}
+.bh--ink .nd-btn{background:#fff;border-color:#fff;color:#31302D}
+.bh--ink :focus-visible{outline-color:var(--accent-on-ink)}
+@media (min-width:1024px){.bh{padding:var(--space-8) 0}}
+.crs-filter{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-6) 0}
+.crs-filter .nd-chip{min-height:48px;padding:0 var(--space-5);font:500 15px/1 var(--font-sans);cursor:pointer}
+.crs-filter .nd-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.crs-grid{display:grid;gap:var(--space-5);grid-template-columns:minmax(0,1fr)}
+@media (min-width:768px){.crs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6) var(--space-5)}}
+.crs{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);color:var(--text);text-decoration:none}
+.crs__head{display:grid;gap:var(--space-3);align-content:start;min-height:148px;padding:var(--space-5)}
+.crs--free .crs__head{background:var(--tint-petrol);box-shadow:inset 0 3px 0 var(--accent)}
+.crs--paid .crs__head{background:var(--ink)}
+.crs--paid .nd-badge{color:var(--accent-on-ink)}
+.crs__body{display:grid;gap:var(--space-4);align-content:space-between;padding:var(--space-5)}
+.crs__body p{margin:0;font-size:16px;line-height:1.6}
+.crs:hover .nd-title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.pg-content .crs:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.crs-banner{position:relative;margin-top:var(--space-6)}
+.crs-banner .nd-img{aspect-ratio:16/9}
+@media (min-width:1024px){.crs-banner .nd-img{aspect-ratio:21/9}}
+.crs-banner--video .nd-img::after{content:"";position:absolute;inset:0;background:rgba(20,19,18,.35)}
+.crs-banner--video .nd-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-color:#fff;color:#31302D;white-space:nowrap}
+.crs-main{display:grid;gap:var(--space-6);grid-template-columns:minmax(0,1fr);margin-top:var(--space-7)}
+@media (min-width:1024px){.crs-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8)}}
+.crs-desc{margin:0;font-size:clamp(18px,1.6vw,20px);line-height:1.65}
+.crs-h,.ab-h{font-family:var(--font-serif);font-size:clamp(19px,1.9vw,24px);line-height:1.35;font-weight:700;letter-spacing:.05em;color:var(--accent);margin:0 0 var(--space-4)}
+.crs-syl{list-style:none;margin:0;padding:0;counter-reset:s}
+.crs-syl li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;padding:var(--space-4) 0;border-top:1px solid var(--line);font-size:18px;line-height:1.5}
+.crs-syl li::before{content:counter(s,decimal-leading-zero);font-family:var(--font-serif);font-size:20px;color:var(--accent)}
+.crs-lect{margin-top:var(--space-8);scroll-margin-top:96px}
+.crs-note{display:grid;gap:var(--space-3);justify-items:start;margin-top:var(--space-6);padding:var(--space-5);background:var(--surface);border-left:3px solid var(--accent)}
+.crs-note p{margin:0;font-size:17px;line-height:1.55}.crs-note .nd-meta{font-size:14px}
+/* 86-90 · about */
+.ab-head{padding-top:var(--space-7)}
+.ab-head h1{color:var(--accent)}
+.ab-who p{font-size:clamp(18px,1.6vw,20px);line-height:1.65}
+.ab-sec{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid var(--text)}
+.ab-sec .nd-prose p{font-size:18px;line-height:1.65}
+.ab-team{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-6) var(--space-6);grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.ab-team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.ab-team{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ab-team b{display:block;font-family:var(--font-head);font-weight:var(--head-w);font-size:22px;line-height:1.35}
+.ab-team p{margin:var(--space-2) 0 0;color:var(--muted);font-size:16px;line-height:1.55}
+@media (min-width:1024px){.nd-hbar .nd-menubtn{flex:none;min-width:max-content}.nd-coll--slider:has(>li:nth-child(3):last-child){grid-auto-columns:calc((100% - 80px)/3)}}
+@media (min-width:1200px){.hd-nav{gap:var(--space-4);margin-left:var(--space-3)}}
+/* Review helper pages (p-choices) */
+.ch{padding-top:var(--space-7);padding-bottom:var(--space-8)}
+.ch-h1{font-size:28px;line-height:1.35;font-weight:500;margin:0 0 var(--space-3)}
+.ch h2{font-size:20px;line-height:1.4;font-weight:500;margin:var(--space-7) 0 var(--space-4)}
+.ch-grid{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.ch-grid--3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.ch-card{display:grid;gap:var(--space-4);align-content:start;grid-template-columns:auto minmax(0,1fr);text-align:left;padding:var(--space-5);border:2px solid var(--line);background:var(--bg);color:var(--text);font:inherit;cursor:pointer}
+.ch-card[aria-pressed="true"]{border-color:var(--accent)}
+.ch-card>.nd-display,.ch-card>.nd-title-sm,.ch-sw{grid-column:1/-1}
+.ch-n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:500}
+.ch-t{align-self:center}.ch-t b{font-weight:500}
+.ch-ink .ch-t{grid-column:1/-1}
+.ch-sw{padding:var(--space-6) var(--space-5);color:#F6F4F0;font-size:18px;line-height:1.5}
+.st-news__one{grid-template-columns:minmax(0,1fr)}

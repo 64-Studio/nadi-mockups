@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NADI · საიტის მაკეტები, მეორე ვერსია</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><style>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font:15px/1.45 FiraGO,system-ui,sans-serif;color:#31302D;background:#ECEAE5;display:grid;grid-template-columns:300px 1fr;overflow:hidden}
+.rv-nav{overflow:auto;background:#fff;border-right:1px solid #E6E3DC;padding:20px 16px 40px}
+.rv-nav h1{font:500 20px/1.35 FiraGO,sans-serif;margin:0 0 8px}
+.rv-intro{margin:0 0 10px;color:#5C5A55;font-size:13px}
+.rv-how{margin:0 0 8px;padding:10px 12px;background:#FAF0EC;border-radius:8px;font-size:13px}
+.rv-nav h2{font:600 12px/1.3 FiraGO,sans-serif;color:#5C5A55;margin:18px 0 6px}
+.rv-item{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;font:inherit;color:inherit}
+.rv-item:hover{background:#F4F3EF}.rv-item.on{background:#A8452B;color:#fff}.rv-item.on .rv-cnt{background:#fff;color:#A8452B}
+.rv-item b{font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.rv-cnt{font-size:12px;min-width:22px;height:22px;border-radius:11px;background:#A8452B;color:#fff;display:inline-grid;place-items:center;padding:0 6px}
+.rv-main{display:grid;grid-template-rows:auto auto 1fr;min-width:0;min-height:0}
+.rv-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #E6E3DC}
+.rv-bar button,.rv-pop button{border:1px solid #5C5A55;background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;font:inherit;font-size:14px;color:#31302D}
+.rv-bar button.on{background:#31302D;color:#fff;border-color:#31302D}
+.rv-bar #rv-c{background:#A8452B;border-color:#A8452B;color:#fff;font-weight:500}.rv-bar #rv-c.on{background:#31302D;color:#fff;border-color:#31302D}
+.rv-set{display:inline-flex;align-items:center;gap:2px;border:1px solid #5C5A55;border-radius:999px;padding:2px 4px 2px 14px;font-size:14px}
+.rv-bar .rv-set button{border:0;padding:5px 10px;min-width:32px}.rv-bar .rv-set button.on{background:#31302D;color:#fff}
+.rv-bar a{margin-left:auto;color:#A8452B;font-size:14px}
+.rv-desc{padding:8px 16px 10px;background:#fff;border-bottom:1px solid #E6E3DC;font-size:14px}
+.rv-desc strong{font:500 17px/1.3 FiraGO,sans-serif;display:block}
+.rv-desc span{color:#5C5A55}.rv-msg{color:#A8452B;font-weight:500}
+.rv-stage{overflow:hidden;position:relative;display:flex;justify-content:center;padding:16px 16px 0}
+.rv-frame{position:relative;transform-origin:top left;box-shadow:0 2px 16px rgba(0,0,0,.12);background:#fff}
+.rv-frame iframe{display:block;border:0;width:100%;height:100%;background:#fff}
+.rv-ov{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rv-ov.draw{pointer-events:auto;cursor:crosshair;touch-action:none;background:rgba(168,69,43,.06)}
+.rv-sel{position:absolute;border:2px dashed #A8452B;background:rgba(168,69,43,.18)}
+.rv-box{position:absolute;border:2px solid #A8452B;background:rgba(168,69,43,.12);display:none}
+.rv-pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#A8452B;border:2px solid #fff;font:600 13px/24px FiraGO,sans-serif;text-align:center;pointer-events:auto;cursor:pointer;color:#fff}
+.rv-pin.on{background:#31302D;color:#fff}
+.rv-pop{position:fixed;z-index:9;width:320px;background:#fff;border:1px solid #5C5A55;border-radius:12px;padding:14px;box-shadow:0 8px 32px rgba(0,0,0,.2);display:none}
+.rv-pop label{display:block;font-size:13px;margin:0 0 4px}.rv-pop input,.rv-pop textarea{width:100%;font:inherit;border:1px solid #5C5A55;border-radius:4px;padding:8px;margin:0 0 10px}
+.rv-pop textarea{height:110px;resize:vertical}.rv-pop .rv-row{display:flex;gap:8px}.rv-pop .rv-save{background:#A8452B;color:#fff;border-color:#A8452B}
+.rv-list{margin:6px 0 0;padding:0;list-style:none}.rv-list li{padding:8px 0;border-top:1px solid #E6E3DC;font-size:13px;cursor:pointer}
+.rv-list li b{font-weight:500}.rv-list li small{color:#5C5A55;display:block}
+@media (max-width:900px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.rv-nav{border-right:0;border-bottom:1px solid #E6E3DC;padding:8px 12px;overflow:hidden}.rv-nav h1,.rv-intro,.rv-how,.rv-nav h2{display:none}
+#rv-pages{display:flex;gap:4px;overflow-x:auto}.rv-item{width:auto;flex:none;white-space:nowrap}.rv-stage{padding:8px 8px 0}.rv-bar{padding:8px 12px}}
+</style></head><body>
+<nav class="rv-nav"><h1>NADI · საიტის მაკეტები, მეორე ვერსია</h1><p class="rv-intro">ეს მაკეტების მეორე ვერსიაა, თქვენი შენიშვნების მიხედვით. გვერდები უკვე მუშაობს: შეგიძლიათ დააჭიროთ, მოძებნოთ და ფორმა შეავსოთ. ტექსტები და ფოტოები დროებითია, საბოლოო ლოგო კი მოგვიანებით დაემატება.</p><p class="rv-how">როგორ დავტოვოთ კომენტარი: დააჭირეთ ღილაკს «კომენტარი», მაუსით მონიშნეთ გვერდის ნაწილი და დაწერეთ შენიშვნა. კომენტარებს ყველა ხედავს.</p><div id="rv-pages"></div></nav>
+<main class="rv-main">
+<div class="rv-bar"><button data-v="desktop">კომპიუტერი</button><button data-v="phone">ტელეფონი</button>
+<button id="rv-c">კომენტარი</button><span class="rv-set" role="group" aria-label="სათაურების ფონტი">ფონტი: <button data-k="head" data-x="b">ა</button><button data-k="head" data-x="a">ბ</button><button data-k="head" data-x="c">გ</button><button data-k="head" data-x="d">დ</button></span>
+<span class="rv-set" role="group" aria-label="შავის ტონი">შავი: <button data-k="ink" data-x="a">1</button><button data-k="ink" data-x="b">2</button><button data-k="ink" data-x="c">3</button></span><a id="rv-open" target="_blank" rel="noopener">ცალკე გახსნა ↗</a></div>
+<div class="rv-desc"><strong id="rv-dt"></strong><span id="rv-dd"></span> <span class="rv-msg" id="rv-msg" role="status"></span>
+<details><summary>ამ გვერდის კომენტარები</summary><ul class="rv-list" id="rv-list"></ul></details></div>
+<div class="rv-stage"><div class="rv-frame"><iframe id="rv-f" title="NADI · საიტის მაკეტები, მეორე ვერსია"></iframe><div class="rv-ov"><div class="rv-box"></div></div></div></div>
+</main>
+<div class="rv-pop" role="dialog" aria-label="კომენტარი"><label for="rv-n">თქვენი სახელი</label><input id="rv-n" maxlength="80">
+<label for="rv-t">კომენტარი</label><textarea id="rv-t" maxlength="2000"></textarea>
+<div class="rv-row"><button class="rv-save" id="rv-save">შენახვა</button><button id="rv-cancel">გაუქმება</button></div></div>
+<script>
+var P=[["მთავარი გვერდი", [["p-home", "მთავარი გვერდი", "ყველა ბლოკი ერთად: რედაქცია გთავაზობთ, უახლესი, ფოკუსი, საკითხავი, სერია, განათლება და მხარდაჭერა."], ["p-home-states", "მთავარი გვერდი · ვარიანტები", "როგორ იცვლება ბლოკები, როცა მასალა ცოტაა, ბევრია ან ბლოკი დამალულია. აქვეა გახსნილი მენიუ და ქვედა ზოლი."]]], ["სტატია", [["p-article", "სტატია", "გრძელი ტექსტი სერიიდან: სარჩევი, შენიშვნები, ცხრილი, ციტირება და ბმულები."], ["p-article-bare", "სტატია · ავტორისა და ციტირების გარეშე", "იგივე სტატია, როცა ავტორი არ არის მითითებული და ციტირება გამორთულია."], ["p-article-states", "სტატია · ვარიანტები", "სარჩევი, ვიდეო, აუდიო, ცხრილი და PDF სხვადასხვა მდგომარეობაში."]]], ["სიები, არქივი და სერიები", [["p-direction", "მიმართულება · სოციალური პოლიტიკა და ეკონომიკა", "ზემოთ ქავერია, მარცხნივ ქვეთემები, მარჯვნივ მასალები. დააჭირეთ ქვეთემას და მხოლოდ მისი მასალები დარჩება."], ["p-direction-pol", "მიმართულება · პოლიტიკა", "იგივე გვერდი სხვა მიმართულებისთვის."], ["p-direction-soc", "მიმართულება · საზოგადოება და საჯარო სივრცე", "იგივე გვერდი სხვა მიმართულებისთვის."], ["p-direction-dis", "მიმართულება · დისკურსი და იდეოლოგია", "იგივე გვერდი სხვა მიმართულებისთვის."], ["p-subtopic", "ქვეთემა", "ერთი ქვეთემის მასალები, ახლიდან ძველისკენ. ბოლოში სხვა ქვეთემებია."], ["p-archive", "არქივი", "ყველა მასალა ერთ ადგილას. სცადეთ ძიება და ფილტრის მონიშვნა."], ["p-series", "სერია", "ერთი თემატური სერია: აღწერა, ფოტო და სარჩევი."], ["p-series-all", "ყველა სერია", "ყველა სერიის ჩამონათვალი."], ["p-lists-states", "სიები · ვარიანტები", "ცარიელი ძიება, ფილტრები ტელეფონზე და ძიების ველი."]]], ["განათლება, ბიბლიოთეკა და სხვა გვერდები", [["p-courses", "საგანმანათლებლო სივრცე", "კურსების სია და ფილტრი: ყველა, უფასო, ფასიანი."], ["p-course", "კურსი · უფასო", "კურსის გვერდი ლექციებით. დააჭირეთ ლექციას და ის გაიხსნება."], ["p-course-paid", "კურსი · ფასიანი", "კურსის აღწერა და ღილაკი, რომელიც სხვა პლატფორმაზე გადაგიყვანთ."], ["p-library", "ბიბლიოთეკა", "წიგნები, კვლევები და ანგარიშები: ძიება, ფილტრები, PDF-ის ნახვა და ჩამოტვირთვა."], ["p-about", "ჩვენ შესახებ", "ვინ ვართ, მისია და ხედვა, გუნდი."], ["p-contact", "კონტაქტი", "ელფოსტა, საკონტაქტო ფორმა და სოციალური ქსელები. სცადეთ ფორმის ცარიელად გაგზავნა."], ["p-submit", "მასალის გამოგზავნა", "პირობები და ფორმა ფაილის ასატვირთად."], ["p-404", "გვერდი ვერ მოიძებნა", "რას ხედავს მკითხველი, თუ ბმული არასწორია."], ["p-content-states", "განათლება და ფორმები · ვარიანტები", "ფორმების ყველა მდგომარეობა, ცარიელი ბიბლიოთეკა, დამალული ბლოკები და გახსნილი ლექცია."]]], ["ასარჩევი", [["p-choices", "ფონტები და შავის ტონი", "ყველა ვარიანტი ერთად. აირჩიეთ ერთი და ის მთელ საიტზე გამოჩნდება."]]]],L={},U={"title": "NADI · საიტის მაკეტები, მეორე ვერსია", "intro": "ეს მაკეტების მეორე ვერსიაა, თქვენი შენიშვნების მიხედვით. გვერდები უკვე მუშაობს: შეგიძლიათ დააჭიროთ, მოძებნოთ და ფორმა შეავსოთ. ტექსტები და ფოტოები დროებითია, საბოლოო ლოგო კი მოგვიანებით დაემატება.", "how": "როგორ დავტოვოთ კომენტარი: დააჭირეთ ღილაკს «კომენტარი», მაუსით მონიშნეთ გვერდის ნაწილი და დაწერეთ შენიშვნა. კომენტარებს ყველა ხედავს.", "desktop": "კომპიუტერი", "phone": "ტელეფონი", "open": "ცალკე გახსნა ↗", "comment": "კომენტარი", "mode": "მონიშნეთ ადგილი გვერდზე. გასაუქმებლად დააჭირეთ Esc-ს.", "name": "თქვენი სახელი", "text": "კომენტარი", "save": "შენახვა", "cancel": "გაუქმება", "saved": "კომენტარი შენახულია.", "failed": "კომენტარი ვერ შეინახა. სცადეთ თავიდან.", "list": "ამ გვერდის კომენტარები", "none": "ამ გვერდზე კომენტარი ჯერ არ არის.", "loading": "კომენტარები იტვირთება…", "offline": "კომენტარები ამ ფაილში არ ჩანს: გახსენით ბმულიდან.", "fill": "დაწერეთ სახელი და კომენტარი.", "states": "ეს გვერდი ერთ ფურცელზე აჩვენებს რამდენიმე ვარიანტს: თითოეულს თავისი წარწერა აქვს."},EP="https://script.google.com/macros/s/AKfycbwcRG99kMEwKNqMrGAC94qoYZ5x6n_uaI3AjOUDph_e0TfuOQpUYpjJsmZQHL16Q6Lkkw/exec";
+var $=function(s){return document.querySelector(s)},f=$('#rv-f'),fr=$('.rv-frame'),ov=$('.rv-ov'),st=$('.rv-stage');
+var cur='p-home',view='desktop',scale=1,all=[],drawing=false,sel=null,start=null,active=null;
+var INFO={};P.forEach(function(g){g[1].forEach(function(p){INFO[p[0]]=p})});
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+// sidebar
+var nav=$('#rv-pages');P.forEach(function(g){nav.appendChild(el('h2','',g[0]));g[1].forEach(function(p){
+ var b=el('button','rv-item');b.dataset.p=p[0];var t=el('b');t.appendChild(el('span','',p[1]));var c=el('span','rv-cnt');c.hidden=true;t.appendChild(c);b.appendChild(t);
+ b.onclick=function(){go(p[0])};nav.appendChild(b)})});
+function go(p){if(!INFO[p])p='p-home';cur=p;if(f.getAttribute('src')!==p+'.html')f.setAttribute('src',p+'.html');
+ try{history.replaceState(null,'','#'+p+'/'+view)}catch(e){}paintNav();paintDesc();layout();pins()}
+function paintNav(){document.querySelectorAll('.rv-item').forEach(function(b){b.classList.toggle('on',b.dataset.p===cur);
+ var n=all.filter(function(c){return c.page===b.dataset.p}).length,s=b.querySelector('.rv-cnt');s.hidden=!n;s.textContent=n})}
+function paintDesc(){var i=INFO[cur];$('#rv-dt').textContent=i[1];$('#rv-dd').textContent=i[2]+(/states/.test(cur)?' '+U.states:'');$('#rv-open').href=cur+'.html'}
+// size: desktop is drawn at 1280 and scaled to fit; phone at 390
+function layout(){var w=view==='desktop'?1280:390,avail=st.clientWidth-32,h=st.clientHeight-16;
+ scale=Math.min(1,avail/w);fr.style.width=w+'px';fr.style.height=(h/scale)+'px';fr.style.transform='scale('+scale+')';
+ fr.style.marginRight=(w*scale-w)+'px';fr.style.marginBottom=(h-h/scale)+'px';
+ document.querySelectorAll('[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===view)});pins()}
+document.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){view=b.dataset.v;go(cur)}});
+window.addEventListener('resize',layout);
+// two open choices, shared with the pages through localStorage: heading font (nd-head) and tone of black (nd-ink)
+var pick={head:'b',ink:'b'};
+function readPick(){['head','ink'].forEach(function(k){try{pick[k]=localStorage.getItem('nd-'+k)||pick[k]}catch(e){}})}
+function paintPick(){document.querySelectorAll('[data-k]').forEach(function(b){var on=pick[b.dataset.k]===b.dataset.x;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+document.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){var k=b.dataset.k;pick[k]=b.dataset.x;try{localStorage.setItem('nd-'+k,b.dataset.x)}catch(e){}
+ paintPick();keep=sy();var d=doc();if(d)f.contentWindow.location.reload()}});
+var keep=0;
+// iframe: follow its links, Georgian state labels, scroll -> pins
+function doc(){try{return f.contentDocument}catch(e){return null}}
+f.addEventListener('load',function(){var d=doc();if(!d){msg(U.offline);return}
+ d.addEventListener('click',function(){setTimeout(function(){readPick();paintPick()},0)});if(keep){f.contentWindow.scrollTo(0,keep);keep=0}
+ var p=(f.contentWindow.location.pathname.split('/').pop()||'').replace('.html','');if(INFO[p]&&p!==cur){cur=p;paintNav();paintDesc();try{history.replaceState(null,'','#'+p+'/'+view)}catch(e){}}
+ d.querySelectorAll('.st-label').forEach(function(x){var k=x.textContent.trim();if(L[k]){x.textContent=L[k];x.setAttribute('lang','ka')}});
+ f.contentWindow.addEventListener('scroll',pins,{passive:true});pins()});
+function sy(){try{return f.contentWindow.scrollY}catch(e){return 0}}
+// pins
+function mine(){return all.filter(function(c){return c.page===cur&&c.view===view})}
+function pins(){ov.querySelectorAll('.rv-pin').forEach(function(x){x.remove()});var y0=sy(),list=$('#rv-list');list.textContent='';
+ var m=mine();if(!m.length)list.appendChild(el('li','',EP?U.none:U.offline));
+ m.forEach(function(c,i){var p=el('button','rv-pin'+(active===c?' on':''),i+1);p.style.left=(+c.x+ +c.w)+'px';p.style.top=(+c.y-y0)+'px';
+  p.title=c.name+': '+c.text;p.onclick=function(){show(c)};ov.appendChild(p);
+  var li=el('li');li.appendChild(el('b','',(i+1)+'. '+c.name));li.appendChild(el('span','',' '+c.text));li.appendChild(el('small','',(c.time||'').slice(0,16).replace('T',' ')));li.onclick=function(){show(c)};list.appendChild(li)});
+ var b=$('.rv-box');if(active&&active.page===cur&&active.view===view){b.style.display='block';b.style.left=active.x+'px';b.style.top=(active.y-y0)+'px';b.style.width=active.w+'px';b.style.height=active.h+'px'}else b.style.display='none'}
+function show(c){active=c;try{f.contentWindow.scrollTo(0,Math.max(0,c.y-120))}catch(e){}pins()}
+// draw a box
+function msg(t){$('#rv-msg').textContent=t||''}
+$('#rv-c').onclick=function(){drawing=!drawing;ov.classList.toggle('draw',drawing);this.classList.toggle('on',drawing);msg(drawing?U.mode:'')};
+function pt(e){var r=ov.getBoundingClientRect();return{x:(e.clientX-r.left)/scale,y:(e.clientY-r.top)/scale}}
+ov.addEventListener('pointerdown',function(e){if(!drawing||e.target!==ov)return;start=pt(e);sel=el('div','rv-sel');ov.appendChild(sel);ov.setPointerCapture(e.pointerId)});
+ov.addEventListener('pointermove',function(e){if(!start)return;var p=pt(e);sel.style.left=Math.min(p.x,start.x)+'px';sel.style.top=Math.min(p.y,start.y)+'px';sel.style.width=Math.abs(p.x-start.x)+'px';sel.style.height=Math.abs(p.y-start.y)+'px'});
+ov.addEventListener('pointerup',function(e){if(!start)return;var p=pt(e),x=Math.min(p.x,start.x),y=Math.min(p.y,start.y),w=Math.max(12,Math.abs(p.x-start.x)),h=Math.max(12,Math.abs(p.y-start.y));
+ start=null;openPop({x:Math.round(x),y:Math.round(y+sy()),w:Math.round(w),h:Math.round(h)},e.clientX,e.clientY)});
+var pop=$('.rv-pop'),pending=null;
+function openPop(r,cx,cy){pending=r;pop.style.display='block';pop.style.left=Math.min(cx,innerWidth-340)+'px';pop.style.top=Math.min(cy,innerHeight-300)+'px';
+ try{$('#rv-n').value=localStorage.getItem('rv-name')||''}catch(e){}$('#rv-t').value='';($('#rv-n').value?$('#rv-t'):$('#rv-n')).focus()}
+function closePop(){pop.style.display='none';pending=null;if(sel){sel.remove();sel=null}}
+$('#rv-cancel').onclick=closePop;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePop();if(drawing)$('#rv-c').click()}});
+$('#rv-save').onclick=function(){var n=$('#rv-n').value.trim(),t=$('#rv-t').value.trim();if(!n||!t){msg(U.fill);return}
+ try{localStorage.setItem('rv-name',n)}catch(e){}
+ var c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),time:new Date().toISOString(),page:cur,view:view,palette:'b',x:pending.x,y:pending.y,w:pending.w,h:pending.h,name:n.slice(0,80),text:t.slice(0,2000)};
+ closePop();if(drawing)$('#rv-c').click();if(!EP){msg(U.failed);return}
+ fetch(EP,{method:'POST',body:JSON.stringify(Object.assign({},c,{page:'p-v2-'+cur.slice(2)}))}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;all.push(c);active=c;paintNav();pins();msg(U.saved)}).catch(function(){msg(U.failed)})};
+function load(){if(!EP)return;fetch(EP).then(function(r){return r.json()}).then(function(j){if(Array.isArray(j)){all=j.filter(function(c){return /^p-v2-/.test(c.page)}).map(function(c){c.page='p-'+c.page.slice(5);return c});paintNav();pins()}}).catch(function(){})}
+// start
+readPick();paintPick();
+var h=location.hash.slice(1).split('/');if(h[1]==='phone')view='phone';go(h[0]||'p-home');load();setInterval(load,60000);
+</script></body></html>
